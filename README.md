@@ -71,3 +71,7 @@ judge-calibration --run runs/my-judge report
 - Human votes and GPT-4 verdicts: `lmsys/mt_bench_human_judgments` on Hugging Face, CC BY 4.0. `runs/gpt-6.1-sol/sample.jsonl` contains conversations from that dataset.
 - Judge prompts, questions and reference answers: [FastChat](https://github.com/lm-sys/FastChat) at commit `587d5cf`, Apache-2.0.
 - Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023, [arXiv:2306.05685](https://arxiv.org/abs/2306.05685).
+
+## License
+
+MIT. See [`LICENSE`](LICENSE). The data keeps its own licence, named above.
