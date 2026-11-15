@@ -1,0 +1,179 @@
+{
+ "model": "gpt-6.1-sol",
+ "items": 121,
+ "judge": {
+  "n": 121,
+  "confusion": [
+   [
+    47,
+    6,
+    3
+   ],
+   [
+    7,
+    34,
+    4
+   ],
+   [
+    7,
+    4,
+    9
+   ]
+  ],
+  "raw_agreement": 0.743801652892562,
+  "raw_agreement_ci": [
+   0.6639327042292327,
+   0.824
+  ],
+  "kappa": 0.5797198879551819,
+  "kappa_ci": [
+   0.45594255817250195,
+   0.7067612849441007
+  ],
+  "majority_class_agreement": 0.4628099173553719,
+  "per_class": {
+   "win": {
+    "precision": 0.7714285714285715,
+    "recall": 0.801980198019802,
+    "judge_n": 105,
+    "reference_n": 101
+   },
+   "tie": {
+    "precision": 0.5625,
+    "recall": 0.45,
+    "judge_n": 16,
+    "reference_n": 20
+   }
+  }
+ },
+ "gpt4_2023": {
+  "n": 121,
+  "confusion": [
+   [
+    42,
+    5,
+    9
+   ],
+   [
+    6,
+    32,
+    7
+   ],
+   [
+    4,
+    4,
+    12
+   ]
+  ],
+  "raw_agreement": 0.7107438016528925,
+  "raw_agreement_ci": [
+   0.6347667020148462,
+   0.7884747706422017
+  ],
+  "kappa": 0.5457957957957957,
+  "kappa_ci": [
+   0.4267107239511352,
+   0.6635712199778645
+  ],
+  "majority_class_agreement": 0.4628099173553719,
+  "per_class": {
+   "win": {
+    "precision": 0.7956989247311828,
+    "recall": 0.7326732673267327,
+    "judge_n": 93,
+    "reference_n": 101
+   },
+   "tie": {
+    "precision": 0.42857142857142855,
+    "recall": 0.6,
+    "judge_n": 28,
+    "reference_n": 20
+   }
+  }
+ },
+ "by_category": [
+  {
+   "category": "coding",
+   "n": 20,
+   "raw_agreement": 0.65,
+   "kappa": 0.3693693693693694,
+   "kappa_low": 0.10667112377187388,
+   "kappa_high": 0.6341463414634146,
+   "drift_zone": false
+  },
+  {
+   "category": "humanities",
+   "n": 18,
+   "raw_agreement": 0.6666666666666666,
+   "kappa": 0.4375,
+   "kappa_low": 0.06896057701808117,
+   "kappa_high": 0.7542935206869624,
+   "drift_zone": false
+  },
+  {
+   "category": "math",
+   "n": 20,
+   "raw_agreement": 0.65,
+   "kappa": 0.44000000000000006,
+   "kappa_low": 0.09624863088718516,
+   "kappa_high": 0.8235632962862562,
+   "drift_zone": false
+  },
+  {
+   "category": "stem",
+   "n": 20,
+   "raw_agreement": 0.8,
+   "kappa": 0.6172248803827752,
+   "kappa_low": 0.31427170868347337,
+   "kappa_high": 0.8950276243093922,
+   "drift_zone": false
+  },
+  {
+   "category": "extraction",
+   "n": 20,
+   "raw_agreement": 0.8,
+   "kappa": 0.6850393700787403,
+   "kappa_low": 0.34763828818575004,
+   "kappa_high": 0.9187317073170729,
+   "drift_zone": false
+  },
+  {
+   "category": "reasoning",
+   "n": 20,
+   "raw_agreement": 0.85,
+   "kappa": 0.7551020408163264,
+   "kappa_low": 0.4545099431818181,
+   "kappa_high": 1.0,
+   "drift_zone": false
+  },
+  {
+   "category": "roleplay",
+   "n": 3,
+   "raw_agreement": 1.0,
+   "kappa": 1.0,
+   "kappa_low": 1.0,
+   "kappa_high": 1.0,
+   "drift_zone": false
+  }
+ ],
+ "by_turn": [
+  {
+   "turn": 1,
+   "n": 60,
+   "raw_agreement": 0.7166666666666667,
+   "kappa": 0.5367847411444142,
+   "kappa_low": 0.33782382257146504,
+   "kappa_high": 0.7318190436324239,
+   "drift_zone": false
+  },
+  {
+   "turn": 2,
+   "n": 61,
+   "raw_agreement": 0.7704918032786885,
+   "kappa": 0.6222910216718266,
+   "kappa_low": 0.4375748237718088,
+   "kappa_high": 0.785535732240239,
+   "drift_zone": false
+  }
+ ]
+}

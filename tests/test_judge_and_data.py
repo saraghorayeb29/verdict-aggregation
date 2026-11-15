@@ -2,7 +2,7 @@ import json
 
 import pandas as pd
 
-from judge_calibration import data, judge
+from judge_calibration import data, judge, report
 
 PROMPTS = {
     "pair-v2": {"system_prompt": "SYS", "prompt_template": "Q:{question} A:{answer_a} B:{answer_b}"},
@@ -80,6 +80,11 @@ def test_run_judge_stops_after_five_failures_in_a_row(tmp_path):
         assert "resume" in str(stop)
     assert len(attempts) == 5
     assert json.loads((tmp_path / "j.jsonl").read_text().splitlines()[0])["error"] == "rate limited"
+
+
+def test_coverage_table_counts_sampled_and_judged_items_per_category():
+    frame = pd.DataFrame({"category": ["math", "math", "writing"], "judge": ["first", None, None]})
+    assert report.coverage_table(frame).splitlines()[2:] == ["| math | 2 | 1 |", "| writing | 1 | 0 |"]
 
 
 def votes(rows):

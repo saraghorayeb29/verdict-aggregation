@@ -69,6 +69,8 @@ Agreement as defined in Zheng et al. 2023, computed from the released votes and 
 
 {len(judged)} of {len(frame)} sampled items have a verdict in both answer orders. Intervals are 95% and resample questions.
 
+{report.coverage_table(frame)}
+
 {report.judge_block(model, stats.summary(judged, 'judge', args.replicates))}
 {report.judge_block('GPT-4 pairwise, 2023 release, same items', stats.summary(judged, 'gpt4_2023', args.replicates))}
 ## 3. Drift zones

@@ -49,6 +49,14 @@ def judge_block(name: str, result: dict) -> str:
 """
 
 
+def coverage_table(frame: pd.DataFrame) -> str:
+    """Sampled and judged items per category, so a partial run states what its statistics cover."""
+    lines = ["| category | Sampled | Judged in both orders |", "|---|---|---|"]
+    for category, group in frame.groupby("category"):
+        lines.append(f"| {category} | {len(group)} | {int(group['judge'].notna().sum())} |")
+    return "\n".join(lines)
+
+
 def zone_table(table: pd.DataFrame, by: str) -> str:
     lines = [f"| {by} | Items | Raw agreement | Kappa [95% CI] | Drift zone |", "|---|---|---|---|---|"]
     for row in table.to_dict("records"):
