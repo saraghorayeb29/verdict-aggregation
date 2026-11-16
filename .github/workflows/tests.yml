@@ -19,3 +19,7 @@ jobs:
         run: |
           verdict-aggregation fetch
           verdict-aggregation reproduce
+      - name: Run the two prototypes
+        run: |
+          verdict-aggregation psychometrics
+          verdict-aggregation noise

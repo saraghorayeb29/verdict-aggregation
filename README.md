@@ -80,6 +80,49 @@ Three things follow:
 
 The third point is the one I take to my own work. Ten runs of one judge model are not ten opinions. The simulation is a model with assumptions, and it is not a measurement of real LLM judges.
 
+## Prototypes
+
+Two small additions. Both are first versions: the code runs and has tests, and the questions they open are listed with each one.
+
+### An item response model for votes
+
+Dawid-Skene gives each voter a confusion matrix. Item response theory makes a different assumption: each voter has one ability, each item has one ease, and a vote is right with a chance that grows with both. GLAD (Whitehill et al., 2009) is that model for votes. `verdict_aggregation/irt.py` implements it in about 60 lines.
+
+| Dataset | Votes per gold item | Majority vote | Dawid-Skene | GLAD, this code | GLAD, paper |
+|---|---|---|---|---|---|
+| D_Product | 3.0 | 89.66 | 93.66 | 92.81 | 92.20 |
+| D_PosSent | 20.0 | 93.35 | 96.00 | 94.80 | 95.20 |
+| S_Rel | 5.9 | 54.11 | 61.30 | 51.87 | 53.59 |
+| S_Adult | 10.0 | 36.19 | 35.86 | 36.19 | 36.47 |
+
+Accuracy in percent. The GLAD column is a new implementation with its own optimiser. It lands within 1.8 points of the paper on every dataset, and it is not a reproduction.
+
+- **One number per voter is not enough here.** Dawid-Skene is ahead of GLAD on three datasets, by 0.9 to 9.4 points. S_Adult is the exception, and there all three methods sit near 36%.
+- **The item parameter finds the hard items.** The model never sees a gold label. On three datasets, the quarter of items that it calls hardest has the lowest majority vote accuracy: 78.5% against 88.5% to 97.3% on D_Product, 81.4% against 94.8% to 99.0% on D_PosSent, and 42.3% against 76.5% to 95.2% on S_Adult. On S_Rel the four quarters are within 4.4 points of each other.
+- **Only the dataset with 20 votes per item gives a clean order.** D_PosSent goes 81.4, 94.8, 98.2, 99.0 from hardest to easiest. D_Product has 3 votes per item, and its "easiest" quarter scores 88.5%, below both middle quarters. A panel of three LLM judges is in the D_Product position.
+
+Open: whether the pattern in the last point is caused by the number of votes, which needs the same dataset at several vote counts. Full tables: [`results/psychometrics.md`](results/psychometrics.md).
+
+### Run-to-run noise: agent against judge
+
+An eval repeated on the same items gives a different score each time. Part of that comes from the agent, which answers the same item differently. Part comes from the judge, which scores the same answer differently. `verdict_aggregation/variance.py` separates the two with a nested analysis of variance, and then prices each kind of repeated run.
+
+Every number below comes from a simulation with a fixed seed. No agent and no judge ran. The table gives the 95% interval of the pass rate, as plus or minus points, for five ways to spend judge calls.
+
+| Items | Agent runs per item | Judge runs per answer | Judge calls | Agent noise is larger | Judge noise is larger |
+|---|---|---|---|---|---|
+| 100 | 1 | 1 | 100 | 9.8 | 9.8 |
+| 100 | 1 | 3 | 300 | 9.2 | 7.4 |
+| 100 | 3 | 1 | 300 | 8.2 | 7.4 |
+| 100 | 3 | 3 | 900 | 7.9 | 6.4 |
+| 300 | 1 | 1 | 300 | 5.7 | 5.7 |
+
+- **Which run to repeat depends on the split.** When the agent is the noisy part, three judge runs per answer move the interval from 9.8 to 9.2 points. Three agent runs move it to 8.2.
+- **A new agent run also draws a new verdict.** That is why repeating the agent is never worse than repeating the judge at the same number of calls.
+- **New items beat both.** 300 items judged once give 5.7 points in both scenarios, for the same 300 calls. Repeats are for the case where the item set is fixed.
+
+The module also reports Krippendorff's alpha between judge runs and a bootstrap interval that resamples whole items. Open: the same split on real agent and judge runs. Full tables: [`results/noise.md`](results/noise.md).
+
 ## Run it
 
 ```bash
@@ -89,6 +132,8 @@ python -m pytest -q
 verdict-aggregation fetch       # downloads the datasets, checks the SHA-256
 verdict-aggregation reproduce   # prints the table above, exits 1 on a mismatch
 verdict-aggregation report      # runs every experiment, writes results/report.md
+verdict-aggregation psychometrics   # fits the item response model, writes results/psychometrics.md
+verdict-aggregation noise           # the simulation of agent and judge noise, writes results/noise.md
 ```
 
 `report` takes about 30 seconds on a laptop. Every random step has a fixed seed, so a second run writes an identical file.
@@ -104,3 +149,5 @@ verdict-aggregation report      # runs every experiment, writes results/report.m
 
 - Datasets and reference code: Zheng, Li, Li, Shan and Cheng, [Truth Inference in Crowdsourcing: Is the Problem Solved?](https://zhydhkcws.github.io/crowd_truth_inference/), VLDB 2017. `fetch` downloads their archive, and this repository holds none of the data.
 - Dawid and Skene, "Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm", Applied Statistics, 1979.
+- Whitehill, Ruvolo, Wu, Bergsma and Movellan, "Whose Vote Should Count More: Optimal Integration of Labels from Labelers of Unknown Expertise", NIPS 2009.
+- Krippendorff, "Computing Krippendorff's Alpha-Reliability", 2011. The test uses the worked example of that paper.

@@ -1,8 +1,8 @@
-"""Command line: fetch the data, reproduce the published table, and write the report."""
+"""Command line: fetch the data, reproduce the published table, and write the reports."""
 import argparse
 from pathlib import Path
 
-from verdict_aggregation import data, experiments, simulation
+from verdict_aggregation import data, experiments, irt, simulation, variance
 
 REDUNDANCY = {"D_PosSent": [1, 3, 5, 10, 20], "S_Rel": [1, 2, 3, 4, 5]}
 PANEL_SIZES = [3, 5, 10]
@@ -75,6 +75,68 @@ def cmd_report(args: argparse.Namespace) -> None:
     print("\n".join(lines))
 
 
+def cmd_psychometrics(args: argparse.Namespace) -> None:
+    """Fit the item response model to each dataset and write what it says about voters and items."""
+    lines = [
+        "# Item response model on the crowd votes", "",
+        "Written by `verdict-aggregation psychometrics`. GLAD gives each voter one ability and each item one ease. "
+        "A vote is right with chance logistic(ability x ease). Accuracy and F1 are percentages.", "",
+        "## 1. Accuracy against the published GLAD values and against the two other methods", "",
+        "The paper values are from Table 6 of Zheng et al. (2017). This code is a new implementation with its own optimiser, "
+        "so the values are close to the paper and are not a reproduction of it.", "",
+        "| Dataset | GLAD, paper | GLAD, this code | MV, this code | D&S, this code | F1 GLAD, paper | F1 GLAD, this code |", "|---|---|---|---|---|---|---|",
+    ]
+    detail = []
+    for votes in load_all(args.data):
+        posterior, ability, ease = irt.glad(votes.items, votes.workers, votes.labels, votes.n_items, votes.n_workers, votes.n_labels)
+        found = experiments.score(posterior, votes)
+        others = {method: experiments.score(experiments.aggregate(votes, method), votes).accuracy for method in ("MV", "D&S")}
+        paper_accuracy, paper_f1 = irt.PAPER_GLAD[votes.name]
+        lines.append(f"| {votes.name} | {paper_accuracy:.2f} | {number(found.accuracy, found.accuracy_sd)} | {others['MV']:.2f} | {others['D&S']:.2f} | "
+                     f"{number(paper_f1)} | {number(found.f1, found.f1_sd)} |")
+        detail += [f"### {votes.name}", "",
+                   f"{irt.votes_per_gold_item(votes):.1f} votes per gold item, {votes.n_labels} labels, {votes.n_workers} voters. "
+                   f"The model gives {int((ability < 0).sum())} voters a negative ability: it estimates that they are right on fewer than half of their votes.", "",
+                   "| Items, hardest quarter to easiest | Gold items | Mean ease | Majority vote accuracy |", "|---|---|---|---|",
+                   *[f"| {group['group']} | {group['items']} | {group['mean_ease']:.2f} | {group['mv_accuracy']:.2f} |" for group in irt.accuracy_by_ease(votes, ease)], ""]
+    lines += ["", "## 2. What the item parameter shows", "",
+              "The model learns the ease of an item from the votes alone. It never sees the gold label. "
+              "The check: the majority vote should be wrong more often on the items that the model calls hard.", "", *detail]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(lines))
+    print("\n".join(lines))
+
+
+def cmd_noise(args: argparse.Namespace) -> None:
+    """Split the variance of a simulated eval into item, agent and judge parts, and price each repeated run."""
+    lines = [
+        "# Run-to-run noise: agent against judge", "",
+        "Written by `verdict-aggregation noise`. Every number here comes from a simulation with a fixed seed. No agent and no judge ran.", "",
+        "Each verdict is pass (1) or fail (0). An eval has items; each item gets several agent runs; each answer gets several judge runs. "
+        "A nested analysis of variance splits the variance of one verdict into three parts.", "",
+    ]
+    for row in variance.scenario_rows():
+        reference, estimate = row["reference"], row["estimate"]
+        low, high = row["interval"]
+        lines += [
+            f"## {row['scenario']}", "",
+            f"Assumptions: {100 * row['deterministic_share']:.0f}% of the items always pass or always fail, and the agent passes each other item with a chance "
+            f"between 0 and 1. The judge reports the wrong outcome on {100 * row['judge_flip']:.0f}% of its calls.", "",
+            "| Source of variance | From 20,000 items | Estimate from 100 items, 3 agent runs, 3 judge runs |", "|---|---|---|",
+            f"| Items differ | {reference.item:.4f} | {estimate.item:.4f} |",
+            f"| Agent differs between runs | {reference.agent:.4f} | {estimate.agent:.4f} |",
+            f"| Judge differs between runs | {reference.judge:.4f} | {estimate.judge:.4f} |", "",
+            f"On the sample of 100 items the pass rate is {100 * row['mean']:.1f}%, with a 95% interval of {100 * low:.1f}% to {100 * high:.1f}% "
+            f"(bootstrap over items). Krippendorff's alpha between the 3 judge runs of one answer is {row['alpha']:.2f}.", "",
+            "| Items | Agent runs per item | Judge runs per answer | Judge calls | 95% interval of the pass rate, plus or minus |", "|---|---|---|---|---|",
+            *[f"| {design['design'][0]} | {design['design'][1]} | {design['design'][2]} | {design['design'][0] * design['design'][1] * design['design'][2]} | "
+              f"{design['half_width']:.1f} points |" for design in row["designs"]], "",
+        ]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(lines))
+    print("\n".join(lines))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="verdict-aggregation", description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -84,6 +146,12 @@ def main() -> None:
     report = commands.add_parser("report", help="run every experiment and write the report")
     report.add_argument("--out", type=Path, default=Path("results/report.md"))
     report.set_defaults(run=cmd_report)
+    psychometrics = commands.add_parser("psychometrics", help="fit the item response model and write its report")
+    psychometrics.add_argument("--out", type=Path, default=Path("results/psychometrics.md"))
+    psychometrics.set_defaults(run=cmd_psychometrics)
+    noise = commands.add_parser("noise", help="split simulated run-to-run noise into agent and judge parts")
+    noise.add_argument("--out", type=Path, default=Path("results/noise.md"))
+    noise.set_defaults(run=cmd_noise)
     args = parser.parse_args()
     args.run(args)
 
