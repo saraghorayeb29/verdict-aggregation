@@ -162,18 +162,22 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
     if any(row["item"] not in item_names or row["label"] not in label_names for row in rows):
         raise ValueError("vote outside explicit item or label set")
     votes = data.from_rows("saved", [[r["item"], r["worker"], r["label"]] for r in rows], {})
-    items = np.array([item_names.index(r["item"]) for r in rows])
+    voted_names = list(dict.fromkeys(row["item"] for row in rows))
+    items = votes.items
     labels = np.array([label_names.index(r["label"]) for r in rows])
     if args.method == "MV":
-        posterior = methods.majority_vote(items, labels, len(item_names), len(label_names))
+        fitted = methods.majority_vote(items, labels, votes.n_items, len(label_names))
     else:
-        posterior = methods.dawid_skene(items, votes.workers, labels, len(item_names),
-                                       votes.n_workers, len(label_names))[0]
+        fitted = methods.dawid_skene(items, votes.workers, labels, votes.n_items,
+                                    votes.n_workers, len(label_names))[0]
+    posterior = np.full((len(item_names), len(label_names)), 1 / len(label_names))
+    for index, item in enumerate(voted_names):
+        posterior[item_names.index(item)] = fitted[index]
     rng = np.random.default_rng(args.seed)
     output = []
     for index, item in enumerate(item_names):
-        unvoted = not np.any(items == index)
-        values = np.full(len(label_names), 1 / len(label_names)) if unvoted else posterior[index]
+        unvoted = item not in voted_names
+        values = posterior[index]
         top = np.flatnonzero(np.isclose(values, values.max(), rtol=0, atol=1e-12))
         selected = int(rng.choice(top))
         output.append({"item": item, "verdict": label_names[selected], "unvoted": unvoted,

@@ -33,6 +33,39 @@ def test_dawid_skene_and_unvoted_items(tmp_path):
 
 
 
+def test_unvoted_reporting_universe_does_not_change_fit(tmp_path):
+    import numpy as np
+    from verdict_aggregation import data, methods
+
+    answers = [[str(i), worker, label] for i, pair in enumerate([
+        ("pass", "pass"), ("pass", "pass"), ("pass", "fail"),
+        ("pass", "fail"), ("fail", "pass"), ("fail", "fail")])
+        for worker, label in zip(("x", "y"), pair)]
+    source = tmp_path / "votes.csv"
+    source.write_text("item,worker,label\n" + "".join(",".join(row) + "\n" for row in answers))
+    votes = data.from_rows("test", answers, {})
+    expected = methods.dawid_skene(votes.items, votes.workers, votes.labels,
+                                  votes.n_items, votes.n_workers, votes.n_labels)[0]
+    voted = [str(i) for i in range(6)]
+    missing = ["missing-" + str(i) for i in range(30)]
+    interleaved = missing[:10] + ["5", "2"] + missing[10:20] + ["0", "4", "1", "3"] + missing[20:]
+    for universe in (voted, voted + missing, interleaved):
+        result = subprocess.run([sys.executable, "-m", "verdict_aggregation.cli", "aggregate",
+                                 str(source), "--method", "D&S", "--items", *universe],
+                                capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+        rows = json.loads(result.stdout)["items"]
+        assert [row["item"] for row in rows] == universe
+        for row in rows:
+            values = [row["posterior"][label] for label in votes.label_names]
+            if row["item"] in voted:
+                np.testing.assert_array_equal(values, expected[int(row["item"])])
+            else:
+                assert row["unvoted"] is True
+                assert values == [0.5, 0.5]
+                assert row["tied_labels"] == ["fail", "pass"]
+
+
 def test_duplicate_vote_refused(tmp_path):
     source = tmp_path / "votes.csv"
     source.write_text("item,worker,label\na,x,pass\na,x,fail\n")
