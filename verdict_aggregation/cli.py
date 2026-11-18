@@ -137,10 +137,62 @@ def cmd_noise(args: argparse.Namespace) -> None:
     print("\n".join(lines))
 
 
+def cmd_aggregate(args: argparse.Namespace) -> None:
+    """Apply existing categorical methods to saved CSV votes, with seeded random ties."""
+    import csv
+    import json
+    import numpy as np
+    from verdict_aggregation import methods
+
+    with args.votes.open(newline="") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != ["item", "worker", "label"]:
+            raise ValueError("CSV header must be item,worker,label")
+        rows = list(reader)
+    if not rows or any(set(row) != {"item", "worker", "label"} or
+                       any(not value for value in row.values()) for row in rows):
+        raise ValueError("votes must contain nonempty item, worker and label strings")
+    pairs = [(row["item"], row["worker"]) for row in rows]
+    if len(set(pairs)) != len(pairs):
+        raise ValueError("duplicate item/worker vote")
+    item_names = list(dict.fromkeys(args.items or [row["item"] for row in rows]))
+    label_names = sorted(set(args.labels or [row["label"] for row in rows]))
+    if len(label_names) < 2:
+        raise ValueError("at least two labels required; supply --labels for a single observed class")
+    if any(row["item"] not in item_names or row["label"] not in label_names for row in rows):
+        raise ValueError("vote outside explicit item or label set")
+    votes = data.from_rows("saved", [[r["item"], r["worker"], r["label"]] for r in rows], {})
+    items = np.array([item_names.index(r["item"]) for r in rows])
+    labels = np.array([label_names.index(r["label"]) for r in rows])
+    if args.method == "MV":
+        posterior = methods.majority_vote(items, labels, len(item_names), len(label_names))
+    else:
+        posterior = methods.dawid_skene(items, votes.workers, labels, len(item_names),
+                                       votes.n_workers, len(label_names))[0]
+    rng = np.random.default_rng(args.seed)
+    output = []
+    for index, item in enumerate(item_names):
+        unvoted = not np.any(items == index)
+        values = np.full(len(label_names), 1 / len(label_names)) if unvoted else posterior[index]
+        top = np.flatnonzero(np.isclose(values, values.max(), rtol=0, atol=1e-12))
+        selected = int(rng.choice(top))
+        output.append({"item": item, "verdict": label_names[selected], "unvoted": unvoted,
+                       "tied_labels": [label_names[int(i)] for i in top],
+                       "posterior": dict(zip(label_names, map(float, posterior[index])))})
+    print(json.dumps({"method": args.method, "seed": args.seed, "items": output}, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="verdict-aggregation", description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
     commands = parser.add_subparsers(dest="command", required=True)
+    aggregate = commands.add_parser("aggregate", help="aggregate saved item,worker,label CSV votes")
+    aggregate.add_argument("votes", type=Path)
+    aggregate.add_argument("--method", choices=["MV", "D&S"], default="MV")
+    aggregate.add_argument("--seed", type=int, default=20261115)
+    aggregate.add_argument("--items", nargs="+", help="explicit item universe, including unvoted items")
+    aggregate.add_argument("--labels", nargs="+", help="explicit categorical label universe")
+    aggregate.set_defaults(run=cmd_aggregate)
     commands.add_parser("fetch", help="download the pinned datasets").set_defaults(run=cmd_fetch)
     commands.add_parser("reproduce", help="recompute Table 6; exit 1 on a mismatch").set_defaults(run=cmd_reproduce)
     report = commands.add_parser("report", help="run every experiment and write the report")

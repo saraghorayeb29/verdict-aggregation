@@ -1,0 +1,7 @@
+item,worker,label
+one,judge-a,pass
+one,judge-b,pass
+two,judge-a,fail
+two,judge-b,fail
+three,judge-a,fail
+three,judge-b,pass
