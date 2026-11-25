@@ -186,6 +186,14 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
     print(json.dumps({"method": args.method, "seed": args.seed, "items": output}, indent=2))
 
 
+def cmd_figures(args: argparse.Namespace) -> None:
+    """Recompute the data of every README figure and write the PNG files."""
+    from verdict_aggregation import figures
+
+    for path in figures.write_all(args.data, args.out):
+        print(path)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="verdict-aggregation", description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -208,6 +216,9 @@ def main() -> None:
     noise = commands.add_parser("noise", help="split simulated run-to-run noise into agent and judge parts")
     noise.add_argument("--out", type=Path, default=Path("results/noise.md"))
     noise.set_defaults(run=cmd_noise)
+    figures = commands.add_parser("figures", help="recompute and write the README figures")
+    figures.add_argument("--out", type=Path, default=Path("figures"))
+    figures.set_defaults(run=cmd_figures)
     args = parser.parse_args()
     args.run(args)
 
