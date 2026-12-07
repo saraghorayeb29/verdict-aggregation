@@ -74,5 +74,7 @@ def position_block(calls: pd.DataFrame) -> str:
     chose_a = (differ["original"] == "A") | (differ["swapped"] == "A")
     chose_b = (differ["original"] == "B") | (differ["swapped"] == "B")
     favours_a, favours_b = int((chose_a & ~chose_b).sum()), int((chose_b & ~chose_a).sum())
-    return (f"- Same verdict in both answer orders: {len(wide) - len(differ)} of {len(wide)} items ({(len(wide) - len(differ)) / len(wide):.0%}).\n"
-            f"- Of the {len(differ)} items that differ, the judge moved toward the answer shown first in {favours_a} and toward the answer shown second in {favours_b}.")
+    same = len(wide) - len(differ)
+    return (f"- Same verdict in both answer orders: {same} of {len(wide)} items ({same / len(wide):.0%}).\n"
+            f"- Of the {len(differ)} items that differ, the judge moved toward the answer shown first in {favours_a} "
+            f"and toward the answer shown second in {favours_b}.")

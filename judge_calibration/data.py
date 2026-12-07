@@ -67,7 +67,7 @@ def reference_items(human: pd.DataFrame, questions: list[dict]) -> pd.DataFrame:
         first_vote = group.iloc[0]
         flipped = first_vote["model_a"] != key[1]
         rows.append({
-            **dict(zip(KEY, key)),
+            **dict(zip(KEY, key, strict=True)),
             "category": category[key[0]],
             "human": counts.index[0],
             "human_votes": len(group),

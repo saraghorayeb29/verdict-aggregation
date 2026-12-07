@@ -11,7 +11,7 @@ def confusion(reference: pd.Series, judge: pd.Series) -> np.ndarray:
     """Rows are the reference label, columns are the judge label, in LABELS order."""
     index = {label: i for i, label in enumerate(LABELS)}
     matrix = np.zeros((len(LABELS), len(LABELS)), dtype=int)
-    for ref, pred in zip(reference, judge):
+    for ref, pred in zip(reference, judge, strict=True):
         matrix[index[ref], index[pred]] += 1
     return matrix
 
@@ -96,8 +96,8 @@ def paper_agreement(left: pd.DataFrame, right: pd.DataFrame | None, turn: int, k
     if right is None:
         pairs = [pair for _, group in left.groupby(KEY) for pair in combinations(group["label"], 2)]
     else:
-        merged = left.merge(right[right["turn"] == turn][KEY + ["label"]], on=KEY, suffixes=("", "_right"))
-        pairs = list(zip(merged["label"], merged["label_right"]))
+        merged = left.merge(right[right["turn"] == turn][[*KEY, "label"]], on=KEY, suffixes=("", "_right"))
+        pairs = list(zip(merged["label"], merged["label_right"], strict=True))
     if not keep_ties:
         pairs = [(a, b) for a, b in pairs if a != "tie" and b != "tie"]
     return sum(a == b for a, b in pairs) / len(pairs), len(pairs)

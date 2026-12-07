@@ -43,7 +43,7 @@ def test_kappa_is_nan_when_both_sides_use_one_label():
 def test_precision_and_recall_pool_the_two_win_labels():
     # Human: 6 wins, 4 ties. Judge calls 8 wins, of which 5 name the right model; it calls 2 ties, 1 right.
     pairs = [("first", "first")] * 3 + [("second", "second")] * 2 + [("first", "tie")] + [("tie", "first")] * 3 + [("tie", "tie")]
-    per_class = stats.precision_recall(stats.confusion(*zip(*[(h, j) for h, j in pairs])))
+    per_class = stats.precision_recall(stats.confusion(*zip(*[(h, j) for h, j in pairs], strict=True)))
     assert math.isclose(per_class["win"]["precision"], 5 / 8)
     assert math.isclose(per_class["win"]["recall"], 5 / 6)
     assert math.isclose(per_class["tie"]["precision"], 1 / 2)

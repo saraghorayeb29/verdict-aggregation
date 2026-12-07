@@ -47,7 +47,7 @@ def ask_hermes(prompt: str, model: str, reasoning: str, timeout: int) -> tuple[s
     """One fresh Hermes Agent session with user config, memory and rules off; returns the reply and the session id."""
     command = ["hermes", "chat", "-Q", "--safe-mode", "--provider", "openai-codex", "--source", "tool", "--max-turns", "1",
                "-t", "clarify", "--reasoning", reasoning, "-m", model, "--query-file", "-"]
-    done = subprocess.run(command, input=prompt, capture_output=True, text=True, timeout=timeout)
+    done = subprocess.run(command, input=prompt, capture_output=True, text=True, timeout=timeout, check=False)
     session = re.search(r"session_id: (\S+)", done.stderr)
     if done.returncode != 0:
         raise RuntimeError(done.stderr.strip()[-300:] or f"exit {done.returncode}")
@@ -68,7 +68,7 @@ def run_judge(calls: list[dict], out_path: Path, model: str, reasoning: str, wor
             row["response"], row["session_id"] = ask(call["prompt"], model, reasoning, timeout)
             row["verdict"] = parse_verdict(row["response"])
             failed = False
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:
             row["verdict"], row["error"], failed = None, str(error), True
         with lock:
             failures[0] = failures[0] + 1 if failed else 0

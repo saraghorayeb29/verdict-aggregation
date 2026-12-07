@@ -49,7 +49,7 @@ def cmd_report(args: argparse.Namespace) -> None:
     combined = [judge.combine(row.get("original"), row.get("swapped")) for row in wide.to_dict("records")]
     verdicts = pd.DataFrame({"item_id": wide.index, "judge": [c[0] for c in combined]})
     frame = sample.merge(verdicts, on="item_id", how="left").merge(
-        gpt4[data.KEY + ["label"]].rename(columns={"label": "gpt4_2023"}), on=data.KEY, how="left")
+        gpt4[[*data.KEY, "label"]].rename(columns={"label": "gpt4_2023"}), on=data.KEY, how="left")
     judged = frame.dropna(subset=["judge"])
     model = calls["model"].dropna().iloc[0]
     table, _ = report.reproduction_table(human, gpt4)
@@ -93,6 +93,13 @@ A segment is a drift zone when its whole kappa interval is below the overall kap
     print(text)
 
 
+def cmd_figures(args: argparse.Namespace) -> None:
+    from judge_calibration import figures
+
+    for path in figures.make_figures(args.run, args.out or args.run / "figures"):
+        print(path)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="judge-calibration", description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -114,6 +121,9 @@ def main() -> None:
     reporting = commands.add_parser("report", help="write report.md and report.json")
     reporting.add_argument("--replicates", type=int, default=2000)
     reporting.set_defaults(run_command=cmd_report)
+    figures = commands.add_parser("figures", help="draw the figures of a run from its report.json and judgments.jsonl")
+    figures.add_argument("--out", type=Path, default=None, help="directory for the PNG files; default RUN/figures")
+    figures.set_defaults(run_command=cmd_figures)
     args = parser.parse_args()
     args.run_command(args)
 
