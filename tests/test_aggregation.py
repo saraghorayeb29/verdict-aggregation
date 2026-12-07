@@ -5,7 +5,7 @@ from verdict_aggregation import data, experiments, methods, simulation
 
 def arrays(votes):
     """(item, worker, label) triples as three index arrays."""
-    return tuple(np.array(column) for column in zip(*votes))
+    return tuple(np.array(column) for column in zip(*votes, strict=False))
 
 
 def test_majority_vote_gives_vote_shares_and_equal_shares_for_an_item_with_no_vote():

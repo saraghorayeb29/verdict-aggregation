@@ -137,6 +137,24 @@ def cmd_noise(args: argparse.Namespace) -> None:
     print("\n".join(lines))
 
 
+def cmd_audit(args: argparse.Namespace) -> None:
+    """Show, line by line, how the published S_Adult accuracy arises from gold items that have no vote."""
+    from verdict_aggregation import audit
+
+    print(audit.write(args.data, args.out, args.out.with_suffix(".json")))
+
+
+def cmd_figures(args: argparse.Namespace) -> None:
+    """Recompute the experiments and draw the figures; about 30 seconds, no model call."""
+    from verdict_aggregation import audit, figures
+
+    datasets = load_all(args.data)
+    by_name = {votes.name: votes for votes in datasets}
+    redundancy = [row for name, levels in REDUNDANCY.items() for row in experiments.redundancy_rows(by_name[name], levels)]
+    paths = figures.make_figures(audit.audit(args.data), redundancy, simulation.simulation_rows(PANEL_SIZES), variance.scenario_rows(), args.out)
+    print("\n".join(str(path) for path in paths))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="verdict-aggregation", description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -152,6 +170,12 @@ def main() -> None:
     noise = commands.add_parser("noise", help="split simulated run-to-run noise into agent and judge parts")
     noise.add_argument("--out", type=Path, default=Path("results/noise.md"))
     noise.set_defaults(run=cmd_noise)
+    audit = commands.add_parser("audit", help="derive the published S_Adult accuracy from the gold items that have no vote; writes results/audit.md and .json")
+    audit.add_argument("--out", type=Path, default=Path("results/audit.md"))
+    audit.set_defaults(run=cmd_audit)
+    figures = commands.add_parser("figures", help="recompute the experiments and draw the PNG figures")
+    figures.add_argument("--out", type=Path, default=Path("results/figures"))
+    figures.set_defaults(run=cmd_figures)
     args = parser.parse_args()
     args.run(args)
 

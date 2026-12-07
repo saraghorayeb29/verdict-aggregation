@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use this code or the S_Adult audit, please cite it as below."
+title: "verdict-aggregation: majority vote, Dawid-Skene and GLAD for repeated verdicts, with an audit of a published crowdsourcing benchmark"
+type: software
+authors:
+  - family-names: Ghorayeb
+    given-names: Sara
+version: 0.2.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/saraghorayeb29/verdict-aggregation"
+abstract: >-
+  NumPy implementations of majority voting, the Dawid-Skene model and GLAD; a reproduction of
+  Table 6 of Zheng et al. (VLDB 2017) on four public crowdsourcing datasets; an audit showing that
+  78% of the S_Adult gold items in the released archive have no vote, so the published 36% accuracy
+  on that dataset is 75% on the voted items diluted by random labels; simulations of LLM judge panels
+  with shared errors; and a nested-ANOVA split of eval noise into item, agent and judge parts.
+references:
+  - type: article
+    title: "Truth Inference in Crowdsourcing: Is the Problem Solved?"
+    authors:
+      - family-names: Zheng
+        given-names: Yudian
+      - family-names: Li
+        given-names: Guoliang
+      - family-names: Li
+        given-names: Yuanbing
+      - family-names: Shan
+        given-names: Caihua
+      - family-names: Cheng
+        given-names: Reynold
+    year: 2017
+    journal: "Proceedings of the VLDB Endowment"
+    volume: 10
+    issue: 5
+    start: 541
+    end: 552
+    url: "https://zhydhkcws.github.io/crowd_truth_inference/"
+  - type: article
+    title: "Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm"
+    authors:
+      - family-names: Dawid
+        given-names: A. P.
+      - family-names: Skene
+        given-names: A. M.
+    year: 1979
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 28
+    issue: 1
+    start: 20
+    end: 28
+  - type: conference-paper
+    title: "Whose Vote Should Count More: Optimal Integration of Labels from Labelers of Unknown Expertise"
+    authors:
+      - family-names: Whitehill
+        given-names: Jacob
+      - family-names: Ruvolo
+        given-names: Paul
+      - family-names: Wu
+        given-names: Tingfan
+      - family-names: Bergsma
+        given-names: Jacob
+      - family-names: Movellan
+        given-names: Javier
+    year: 2009
+    conference: "NIPS 2009"

@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -e ".[test]"
+      - name: Lint
+        run: ruff check .
+      - name: Fetch the released archive (SHA-256 pinned)
+        run: verdict-aggregation fetch
+      - name: Tests, including the archive-dependent S_Adult count
+        run: python -m pytest
+      - name: Reproduce Table 6 of Zheng et al. 2017; exit 1 on a mismatch
+        run: verdict-aggregation reproduce
+      - name: Recompute every result file and check that none changed
+        run: |
+          verdict-aggregation audit > /dev/null
+          verdict-aggregation report > /dev/null
+          verdict-aggregation psychometrics > /dev/null
+          verdict-aggregation noise > /dev/null
+          verdict-aggregation figures
+          git diff --exit-code -- results/*.md results/*.json

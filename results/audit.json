@@ -1,0 +1,96 @@
+{
+ "coverage": [
+  {
+   "dataset": "D_Product",
+   "n_labels": 2,
+   "items_with_votes": 8315,
+   "gold_items": 8315,
+   "gold_with_votes": 8315,
+   "gold_without_votes": 0,
+   "share_without_votes": 0.0,
+   "chance_level": 0.5
+  },
+  {
+   "dataset": "D_PosSent",
+   "n_labels": 2,
+   "items_with_votes": 1000,
+   "gold_items": 1000,
+   "gold_with_votes": 1000,
+   "gold_without_votes": 0,
+   "share_without_votes": 0.0,
+   "chance_level": 0.5
+  },
+  {
+   "dataset": "S_Rel",
+   "n_labels": 4,
+   "items_with_votes": 20232,
+   "gold_items": 4460,
+   "gold_with_votes": 4460,
+   "gold_without_votes": 0,
+   "share_without_votes": 0.0,
+   "chance_level": 0.25
+  },
+  {
+   "dataset": "S_Adult",
+   "n_labels": 4,
+   "items_with_votes": 11040,
+   "gold_items": 1517,
+   "gold_with_votes": 333,
+   "gold_without_votes": 1184,
+   "share_without_votes": 0.7804878048780488,
+   "chance_level": 0.25
+  }
+ ],
+ "s_adult": {
+  "decomposition": [
+   {
+    "method": "MV",
+    "paper": 36.04,
+    "accuracy_on_voted_items": 75.97597597597597,
+    "accuracy_all_gold_items_expected": 36.18984838497033,
+    "accuracy_all_gold_items_sd": 0.938184184117029,
+    "arithmetic": 36.18984838497034,
+    "arithmetic_matches_expected": true,
+    "paper_within_two_sd": true,
+    "share_of_score_from_random_labels": 0.5391621129326047
+   },
+   {
+    "method": "D&S",
+    "paper": 36.05,
+    "accuracy_on_voted_items": 74.47447447447448,
+    "accuracy_all_gold_items_expected": 35.86025049439684,
+    "accuracy_all_gold_items_sd": 0.9362072541109232,
+    "arithmetic": 35.86025049439684,
+    "arithmetic_matches_expected": true,
+    "paper_within_two_sd": true,
+    "share_of_score_from_random_labels": 0.5441176470588235
+   }
+  ],
+  "gold_label_mix": {
+   "labels": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "gold_with_votes": [
+    187,
+    61,
+    36,
+    49
+   ],
+   "gold_without_votes": [
+    486,
+    112,
+    128,
+    458
+   ]
+  },
+  "raw_archive": {
+   "gold_items": 1517,
+   "labelled_items": 11040,
+   "gold_with_votes": 333,
+   "gold_without_votes": 1184
+  }
+ }
+}

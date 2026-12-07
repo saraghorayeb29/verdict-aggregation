@@ -4,17 +4,34 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "verdict-aggregation"
-version = "0.1.0"
-description = "Majority voting against the Dawid-Skene model for repeated verdicts: a replication and a judge panel simulation."
+version = "0.2.0"
+description = "Majority vote, Dawid-Skene and GLAD for repeated verdicts: a replication of Zheng et al. 2017, an audit of its S_Adult result, and judge-panel simulations."
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = ["numpy"]
+license = {text = "MIT"}
+authors = [{name = "Sara Ghorayeb"}]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.3,<3",
+    "matplotlib>=3.9,<4",
+]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest>=8,<10", "ruff>=0.12,<0.18"]
 
 [project.scripts]
 verdict-aggregation = "verdict_aggregation.cli:main"
 
 [tool.setuptools]
 packages = ["verdict_aggregation"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
