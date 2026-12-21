@@ -33,12 +33,35 @@ def cmd_sample(args: argparse.Namespace) -> None:
 def cmd_judge(args: argparse.Namespace) -> None:
     prompts = {p["name"]: p for p in data.read_jsonl(args.data / "judge_prompts.jsonl")}
     references = {r["question_id"]: r["choices"][0]["turns"] for r in data.read_jsonl(args.data / "reference_answer.jsonl")}
-    items = data.read_jsonl(args.run / "sample.jsonl")[: args.limit]
+    items = data.read_jsonl(args.sample or args.run / "sample.jsonl")[: args.limit]
     calls = [{"item_id": item["item_id"], "order": order, "prompt": judge.build_prompt(item, order, prompts, references)}
              for item in items for order in ("original", "swapped")]
-    judge.run_judge(calls, args.run / "judgments.jsonl", args.model, args.reasoning, args.workers, args.timeout)
+    ask = judge.ask_api if args.backend == "api" else judge.ask_hermes
+    judge.run_judge(calls, args.run / "judgments.jsonl", args.model, args.reasoning, args.workers, args.timeout, ask=ask)
     recorded = judge.read_judgments(args.run / "judgments.jsonl")
     print(f"{int(recorded['verdict'].notna().sum())} of {len(calls)} calls have a parsed verdict")
+
+
+def cmd_export(args: argparse.Namespace) -> None:
+    """Write votes.csv and truth.csv for select-panel: one judge per run folder under PANEL, verdicts combined over both orders."""
+    sample = pd.DataFrame(data.read_jsonl(args.sample))
+    args.out.mkdir(parents=True, exist_ok=True)
+    truth = sample[["item_id", "human", "question_id"]].rename(columns={"item_id": "item", "human": "label", "question_id": "group"})
+    truth.to_csv(args.out / "truth.csv", index=False)
+    rows = []
+    for folder in sorted(p for p in args.panel.iterdir() if (p / "judgments.jsonl").exists()):
+        wide = judge.read_judgments(folder / "judgments.jsonl").pivot(index="item_id", columns="order", values="verdict")
+        for item_id, row in wide.iterrows():
+            label, _ = judge.combine(row.get("original"), row.get("swapped"))
+            if label is not None and item_id in set(sample["item_id"]):
+                rows.append({"item": item_id, "judge": folder.name, "label": label})
+    if args.with_gpt4:
+        _, gpt4 = data.load_votes(args.data)
+        merged = sample[[*data.KEY, "item_id"]].merge(gpt4[[*data.KEY, "label"]].drop_duplicates(data.KEY), on=data.KEY)
+        rows += [{"item": r.item_id, "judge": "gpt-4-2023-released", "label": r.label} for r in merged.itertuples()]
+    votes = pd.DataFrame(rows, columns=["item", "judge", "label"])
+    votes.to_csv(args.out / "votes.csv", index=False)
+    print(f"{len(truth)} items, {votes['judge'].nunique()} judges, {len(votes)} verdicts -> {args.out}")
 
 
 def cmd_report(args: argparse.Namespace) -> None:
@@ -117,7 +140,16 @@ def main(argv: list[str] | None = None) -> None:
     judging.add_argument("--workers", type=int, default=4)
     judging.add_argument("--timeout", type=int, default=300)
     judging.add_argument("--limit", type=int, default=None, help="judge only the first N sampled items")
+    judging.add_argument("--sample", type=Path, default=None, help="sample file shared by several judges; default RUN/sample.jsonl")
+    judging.add_argument("--backend", choices=["hermes", "api"], default="hermes",
+                         help="hermes: Hermes Agent with a Codex login; api: an OpenAI-compatible API set by JUDGE_* variables")
     judging.set_defaults(run_command=cmd_judge)
+    export = commands.add_parser("export", help="write votes.csv and truth.csv for select-panel from a folder of judge runs")
+    export.add_argument("--panel", type=Path, required=True, help="folder with one run folder per judge")
+    export.add_argument("--sample", type=Path, required=True, help="the sample all judges were run on")
+    export.add_argument("--out", type=Path, required=True)
+    export.add_argument("--with-gpt4", action="store_true", help="add the GPT-4 verdicts that Zheng et al. released as one more judge")
+    export.set_defaults(run_command=cmd_export)
     reporting = commands.add_parser("report", help="write report.md and report.json")
     reporting.add_argument("--replicates", type=int, default=2000)
     reporting.set_defaults(run_command=cmd_report)

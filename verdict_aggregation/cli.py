@@ -195,6 +195,18 @@ def cmd_figures(args: argparse.Namespace) -> None:
         print(path)
 
 
+def cmd_select_panel(args: argparse.Namespace) -> None:
+    from verdict_aggregation import panel
+    data = panel.read_csvs(args.votes, args.truth)
+    dropped = 0
+    if not args.keep_incomplete:
+        data, dropped = panel.complete_items(data)
+    result = panel.rank_panels(data, args.max_size, args.method, args.calls_per_verdict, args.replicates)
+    result["items_dropped_incomplete"] = dropped
+    panel.write_report(result, args.out)
+    print(panel.report_markdown(result, top=5))
+
+
 def main() -> None:
     if sys.argv[1:2] == ["mtbench"]:
         from verdict_aggregation.mtbench import cli as mtbench
@@ -224,6 +236,17 @@ def main() -> None:
     figures = commands.add_parser("figures", help="recompute and write the README figures")
     figures.add_argument("--out", type=Path, default=Path("figures"))
     figures.set_defaults(run=cmd_figures)
+    select = commands.add_parser("select-panel", help="rank every panel of judges against reference labels")
+    select.add_argument("votes", type=Path, help="CSV with item,judge,label")
+    select.add_argument("truth", type=Path, help="CSV with item,label and an optional group column")
+    select.add_argument("--max-size", type=int, default=5)
+    select.add_argument("--method", choices=["MV", "D&S"], default="MV")
+    select.add_argument("--calls-per-verdict", type=int, default=1, help="model calls behind one verdict, e.g. 2 for both answer orders")
+    select.add_argument("--replicates", type=int, default=2000)
+    select.add_argument("--keep-incomplete", action="store_true",
+                        help="keep items that some judge did not answer; a missing verdict then scores at chance")
+    select.add_argument("--out", type=Path, default=Path("results/panel"))
+    select.set_defaults(run=cmd_select_panel)
     commands.add_parser("mtbench", help="LLM judges on MT-bench: fetch, reproduce, sample, judge, report, figures (see mtbench -h)")
     args = parser.parse_args()
     args.run(args)

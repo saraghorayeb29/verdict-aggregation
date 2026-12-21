@@ -1,7 +1,9 @@
 """Build the FastChat pairwise judge prompt, run a judge through Hermes Agent, and parse its verdict."""
 import json
+import os
 import re
 import subprocess
+import urllib.request
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -52,6 +54,27 @@ def ask_hermes(prompt: str, model: str, reasoning: str, timeout: int) -> tuple[s
     if done.returncode != 0:
         raise RuntimeError(done.stderr.strip()[-300:] or f"exit {done.returncode}")
     return done.stdout.strip(), session.group(1) if session else None
+
+
+def ask_api(prompt: str, model: str, reasoning: str, timeout: int) -> tuple[str, str | None]:
+    """One call to an OpenAI-compatible API. JUDGE_BASE_URL, JUDGE_API_KEY, JUDGE_API (chat or responses) and
+    JUDGE_KEY_HEADER (Authorization or api-key) come from the environment, so no endpoint or key lives in the code."""
+    base, key = os.environ["JUDGE_BASE_URL"].rstrip("/"), os.environ["JUDGE_API_KEY"]
+    header = os.environ.get("JUDGE_KEY_HEADER", "Authorization")
+    headers = {"Content-Type": "application/json", header: f"Bearer {key}" if header == "Authorization" else key}
+    if os.environ.get("JUDGE_API", "chat") == "responses":
+        url, body = f"{base}/responses", {"model": model, "input": prompt, "reasoning": {"effort": reasoning}}
+    else:
+        url, body = f"{base}/chat/completions", {"model": model, "messages": [{"role": "user", "content": prompt}],
+                                                 "reasoning_effort": reasoning}
+    request = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        reply = json.load(response)
+    if "choices" in reply:
+        return reply["choices"][0]["message"]["content"] or "", reply.get("id")
+    text = "".join(part.get("text", "") for item in reply.get("output", []) if item.get("type") == "message"
+                   for part in item.get("content", []))
+    return text, reply.get("id")
 
 
 def run_judge(calls: list[dict], out_path: Path, model: str, reasoning: str, workers: int, timeout: int, ask=ask_hermes) -> None:
