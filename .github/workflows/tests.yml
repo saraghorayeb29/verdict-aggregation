@@ -23,6 +23,12 @@ jobs:
         run: |
           verdict-aggregation mtbench fetch
           verdict-aggregation mtbench reproduce
+      - name: Regenerate the committed calibration report and panel example, and fail if they changed
+        run: |
+          verdict-aggregation mtbench --run runs/gpt-6.1-sol report
+          verdict-aggregation mtbench export --panel runs --sample runs/gpt-6.1-sol/sample.jsonl --out results/panel-example/input --with-gpt4
+          verdict-aggregation select-panel results/panel-example/input/votes.csv results/panel-example/input/truth.csv --max-size 2 --calls-per-verdict 2 --out results/panel-example
+          git diff --exit-code runs results/panel-example
       - name: Run the two prototypes
         run: |
           verdict-aggregation psychometrics

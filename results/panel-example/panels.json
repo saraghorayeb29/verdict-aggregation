@@ -1,0 +1,149 @@
+{
+  "items": 121,
+  "groups": 58,
+  "judges": [
+    "gpt-4-2023-released",
+    "gpt-6.1-sol"
+  ],
+  "method": "MV",
+  "replicates": 2000,
+  "seed": 20261221,
+  "best": {
+    "panel": [
+      "gpt-6.1-sol"
+    ],
+    "size": 1,
+    "calls_per_item": 2,
+    "accuracy": 0.743801652892562,
+    "ci": [
+      0.6666030534351145,
+      0.8166698473282442
+    ],
+    "gap_to_best_ci": [
+      0.0,
+      0.0
+    ],
+    "tied_with_best": true
+  },
+  "cheapest_tied_with_best": {
+    "panel": [
+      "gpt-6.1-sol"
+    ],
+    "size": 1,
+    "calls_per_item": 2,
+    "accuracy": 0.743801652892562,
+    "ci": [
+      0.6666030534351145,
+      0.8166698473282442
+    ],
+    "gap_to_best_ci": [
+      0.0,
+      0.0
+    ],
+    "tied_with_best": true
+  },
+  "best_by_size": [
+    {
+      "panel": [
+        "gpt-6.1-sol"
+      ],
+      "size": 1,
+      "calls_per_item": 2,
+      "accuracy": 0.743801652892562,
+      "ci": [
+        0.6666030534351145,
+        0.8166698473282442
+      ],
+      "gap_to_best_ci": [
+        0.0,
+        0.0
+      ],
+      "tied_with_best": true
+    },
+    {
+      "panel": [
+        "gpt-4-2023-released",
+        "gpt-6.1-sol"
+      ],
+      "size": 2,
+      "calls_per_item": 4,
+      "accuracy": 0.7272727272727273,
+      "ci": [
+        0.6607101900393184,
+        0.7923728813559322
+      ],
+      "gap_to_best_ci": [
+        -0.02500525210084025,
+        0.055566666666666625
+      ],
+      "tied_with_best": true
+    }
+  ],
+  "pairs": [
+    {
+      "judges": [
+        "gpt-4-2023-released",
+        "gpt-6.1-sol"
+      ],
+      "items": 121,
+      "both_wrong": 19,
+      "share_of_errors_shared": 0.40425531914893614,
+      "same_wrong_label": 0.6842105263157895
+    }
+  ],
+  "panels": [
+    {
+      "panel": [
+        "gpt-6.1-sol"
+      ],
+      "size": 1,
+      "calls_per_item": 2,
+      "accuracy": 0.743801652892562,
+      "ci": [
+        0.6666030534351145,
+        0.8166698473282442
+      ],
+      "gap_to_best_ci": [
+        0.0,
+        0.0
+      ],
+      "tied_with_best": true
+    },
+    {
+      "panel": [
+        "gpt-4-2023-released",
+        "gpt-6.1-sol"
+      ],
+      "size": 2,
+      "calls_per_item": 4,
+      "accuracy": 0.7272727272727273,
+      "ci": [
+        0.6607101900393184,
+        0.7923728813559322
+      ],
+      "gap_to_best_ci": [
+        -0.02500525210084025,
+        0.055566666666666625
+      ],
+      "tied_with_best": true
+    },
+    {
+      "panel": [
+        "gpt-4-2023-released"
+      ],
+      "size": 1,
+      "calls_per_item": 2,
+      "accuracy": 0.7107438016528925,
+      "ci": [
+        0.6339285714285714,
+        0.7874015748031497
+      ],
+      "gap_to_best_ci": [
+        -0.05001050420168061,
+        0.11113333333333326
+      ],
+      "tied_with_best": true
+    }
+  ],
+  "items_dropped_incomplete": 39
+}

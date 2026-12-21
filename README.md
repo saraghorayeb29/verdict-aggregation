@@ -1,142 +1,148 @@
 # Verdict aggregation
 
-## The problem
+Most LLM evaluations end with a judge: a model that reads an answer and says whether it is good, or which of two answers is better. Teams then have to decide which judge to trust, whether to use several, and how to combine their verdicts. This repository is a small toolkit for those three decisions, tested on public data with human labels.
 
-An eval often has several verdicts for one item: several crowd workers, several LLM judges, or several runs of one judge. A team must turn them into one verdict, and must decide how many verdicts to buy. Two questions decide the answer. Does a model of the voters beat a majority vote? What is one more vote worth when the voters make the same mistakes?
+It does three things:
 
-## How this repository answers it
+- **Picks a judge panel.** Give it items with human labels and the verdicts of several judges, and it ranks every combination of up to five judges by accuracy and cost. It also reports how often each pair of judges gets the same items wrong, since a second judge that repeats the first one's mistakes adds little.
+- **Calibrates one judge against humans** on MT-bench, with chance-corrected agreement, per-class results and an answer-order check.
+- **Compares two ways to combine votes**, majority vote and the Dawid-Skene model, on four public crowdsourcing datasets, reproducing a published table first.
 
-- It implements majority vote (MV) and the Dawid-Skene model (D&S), and checks both against a published table: Table 6 of Zheng et al., [Truth Inference in Crowdsourcing](https://zhydhkcws.github.io/crowd_truth_inference/) (VLDB 2017), on four public crowd datasets.
-- It simulates judge panels in which a set share of the errors is shared between the judges. It converts the result into a number of independent judges.
-- It splits the run-to-run noise of a simulated eval into an item part, an agent part and a judge part, and compares designs that cost the same number of judge calls.
-- It aggregates saved votes from a CSV file with either method.
+## Picking a judge panel
 
-The crowd results are measurements on real human votes. The panel and noise results are simulations. A simulation is a model with assumptions. It is not a measurement of real LLM judges.
+`select-panel` takes two CSV files: `votes.csv` with one row per item, judge and label, and `truth.csv` with the reference label of each item and an optional group column. Items in the same group are resampled together when computing confidence intervals. On MT-bench a group is one question, because its two turns are not independent.
 
-## Findings
+For each panel it combines the verdicts by majority vote (or Dawid-Skene with `--method 'D&S'`) and scores the result against the reference. A tied vote counts as a fraction of a correct answer. Then it compares every panel with the best one on the same bootstrap draws. If the interval of the gap includes zero, the panel is marked as tied with the best, and the report names the cheapest such panel. That is usually the answer a team needs: the smallest panel the data cannot tell apart from the best one.
 
-Accuracy is a percentage. A value with ± is a mean and a standard deviation. Every figure is written by `verdict-aggregation figures`.
+By default only items that every judge answered are used, so all panels are compared on the same items. The report says how many items were left out.
 
-### 1. The code reproduces the published table
+A small worked example uses the two judges whose verdicts are already in this repository: `gpt-6.1-sol` (judged in 2026, see below) and the GPT-4 verdicts that Zheng et al. released in 2023. Both have verdicts on 121 MT-bench items.
 
-![Published accuracy against this code for the 8 cells of Table 6](figures/reproduction.png)
+| Panel | Calls per item | Accuracy, % [95% CI] |
+|---|---|---|
+| `gpt-6.1-sol` | 2 | 74.4 [66.7, 81.7] |
+| GPT-4 (2023) + `gpt-6.1-sol` | 4 | 72.7 [66.1, 79.2] |
+| GPT-4 (2023) | 2 | 71.1 [63.4, 78.7] |
 
-All 8 accuracy cells match the paper. The authors' scoring rule breaks a tied item at random, and it gives a random label to a gold item that has no vote. So 4 cells are random. The error bar is the standard deviation over 1,000 seeded draws of that rule. A cell matches when the paper value is within two standard deviations. The largest difference is 0.19 points (S_Adult, D&S), where one standard deviation is 0.94 points.
+The three are tied: 121 items cannot separate them. The two judges also share many of their mistakes. On 40% of the items where at least one of them is wrong, both are, and when both are wrong they give the same wrong label 68% of the time. With two judges, majority vote only matters when they disagree, and then it falls back on a coin flip between their two labels, so adding GPT-4 to `gpt-6.1-sol` lowers accuracy slightly. Files: [`results/panel-example/`](results/panel-example/).
 
-| Dataset | Method | Accuracy, paper | Accuracy, this code | F1, paper | F1, this code | Items scored at random |
-|---|---|---|---|---|---|---|
-| D_Product | MV | 89.66 | 89.66 | 59.05 | 59.05 | 0 of 8315 |
-| D_Product | D&S | 93.66 | 93.66 | 71.59 | 71.59 | 0 of 8315 |
-| D_PosSent | MV | 93.31 | 93.35 ± 0.33 | 92.85 | 92.85 ± 0.36 | 43 of 1000 |
-| D_PosSent | D&S | 96.00 | 96.00 | 95.66 | 95.66 | 0 of 1000 |
-| S_Rel | MV | 54.19 | 54.11 ± 0.30 | n/a | n/a | 916 of 4460 |
-| S_Rel | D&S | 61.30 | 61.30 | n/a | n/a | 0 of 4460 |
-| S_Adult | MV | 36.04 | 36.19 ± 0.94 | n/a | n/a | 1195 of 1517 |
-| S_Adult | D&S | 36.05 | 35.86 ± 0.94 | n/a | n/a | 1184 of 1517 |
+A larger run with twelve current judges from three model families is the next step for this tool.
 
-### 2. On S_Adult the published accuracy measures missing votes, not the method
+## Calibrating one judge on MT-bench
 
-![S_Adult accuracy on all gold items against the gold items that have votes](figures/s_adult.png)
+MT-bench (Zheng et al., 2023) shows a judge two answers to the same question and asks which is better, or whether they tie. The authors released the votes of expert human labelers and the verdicts of their GPT-4 judge, along with the judge prompt. The `mtbench` commands use those files to measure how closely a new judge agrees with the experts.
 
-In the released files, 1,184 of the 1,517 gold items of S_Adult (78%) have no vote. The scoring rule gives each of them a random label out of 4. On all gold items both methods score about 36%. On the 333 gold items that have votes, MV scores 75.98% and D&S scores 74.47%. The 36% does not compare the two methods. It mostly counts random labels.
+The steps, in order:
 
-Limit: this describes the released files and the released scoring rule.
+1. `fetch` downloads the human votes, the GPT-4 verdicts and FastChat's unchanged judge prompts, each pinned by commit and SHA-256.
+2. `reproduce` recomputes Table 5 of the paper from the released votes and exits with an error on any mismatch. All 8 cells match. CI runs this step, so a calibration cannot quietly run on misread data.
+3. `sample` draws a seeded sample with the same number of items per category and turn, from the 1,451 items that have a human majority label.
+4. `judge` shows each item to the judge twice, once in each answer order. A win counts only when the judge picks the same answer both times, otherwise it is a tie. This is FastChat's rule, and it is the only step that calls a model.
+5. `report` writes kappa with intervals that resample questions, precision and recall for wins and ties, weak segments, and how often the verdict changes with the answer order.
 
-### 3. Dawid-Skene needs fewer votes than majority vote, from two votes per item
+The committed run calibrates `gpt-6.1-sol` at low reasoning on a sample of 160 items. I stopped it at 243 of 320 calls to limit cost, so 121 items have a verdict in both orders. Writing (0 of 20 items) and roleplay (3 of 20) are not covered.
 
-![Accuracy against votes per item for D_PosSent and S_Rel](figures/votes_per_item.png)
+| Judge | Items | Raw agreement [95% CI] | Cohen's kappa [95% CI] |
+|---|---|---|---|
+| `gpt-6.1-sol` | 121 | 0.74 [0.66, 0.82] | 0.58 [0.46, 0.71] |
+| GPT-4, 2023 release, same items | 121 | 0.71 [0.63, 0.79] | 0.55 [0.43, 0.66] |
+| Always the most common human label | 121 | 0.46 | 0.00 |
 
-Each item keeps r votes, chosen at random. The band is one standard deviation over 30 subsamples. With one vote per item the two methods are within about 1.5 points, and MV is slightly ahead. From two or three votes D&S leads. On D_PosSent, D&S with 5 votes (91.09 ± 0.73) beats MV with 10 votes (87.63 ± 0.50). On S_Rel, D&S with 3 votes (56.06 ± 0.49) beats MV with 5 votes (53.38 ± 0.19).
+![Cohen's kappa overall and per category](runs/gpt-6.1-sol/figures/kappa.png)
 
-Limit: these are crowd workers with different skill. D&S gains by learning who is reliable. Finding 4 shows that the gain disappears when the voters are equal.
+The two judges are not distinguishable on this sample. The human labels themselves are noisy: the experts agree with each other on 63% to 67% of vote pairs when ties count, which caps how high any judge can score. Ties are the weak class for `gpt-6.1-sol`, with precision 0.56 and recall 0.45, against 0.77 and 0.80 for wins. Its verdict is the same in both answer orders on 113 of 121 items. Coding has the lowest kappa, 0.37 [0.11, 0.63], but with 20 items per category the intervals are too wide to rank categories.
 
-### 4. Shared errors cap what a panel can reach
+The full report, with confusion matrices and coverage per category, is in [`runs/gpt-6.1-sol/report.md`](runs/gpt-6.1-sol/report.md). Every prompt and raw response is in `judgments.jsonl` next to it. Running `report` on the committed run regenerates the committed report exactly.
+
+## Majority vote against Dawid-Skene on crowd data
+
+When several voters label the same item, majority vote treats them all as equally reliable. The Dawid-Skene model instead learns how reliable each voter is from the votes alone, and weights them accordingly. Zheng et al. compared these methods on public crowdsourcing datasets in [Truth Inference in Crowdsourcing](https://zhydhkcws.github.io/crowd_truth_inference/) (VLDB 2017). This repository reimplements both methods and checks them against their Table 6.
+
+All 8 accuracy cells match. Four of them depend on a random rule in the authors' scoring, which breaks ties at random and gives a random label to gold items with no vote, so those cells are compared as a mean over 1,000 seeded draws. The largest difference is 0.19 points, against a standard deviation of 0.94.
+
+| Dataset | Method | Accuracy, paper | Accuracy, this code | Items scored at random |
+|---|---|---|---|---|
+| D_Product | MV | 89.66 | 89.66 | 0 of 8315 |
+| D_Product | D&S | 93.66 | 93.66 | 0 of 8315 |
+| D_PosSent | MV | 93.31 | 93.35 ± 0.33 | 43 of 1000 |
+| D_PosSent | D&S | 96.00 | 96.00 | 0 of 1000 |
+| S_Rel | MV | 54.19 | 54.11 ± 0.30 | 916 of 4460 |
+| S_Rel | D&S | 61.30 | 61.30 | 0 of 4460 |
+| S_Adult | MV | 36.04 | 36.19 ± 0.94 | 1195 of 1517 |
+| S_Adult | D&S | 36.05 | 35.86 ± 0.94 | 1184 of 1517 |
+
+Two things came out of the replication.
+
+On the S_Adult dataset, the published accuracy mostly measures missing votes. In the released files, 1,184 of the 1,517 gold items (78%) have no vote at all, so the scoring rule labels them at random out of four. That is why both methods score about 36%. On the 333 gold items that do have votes, majority vote scores 76.0% and Dawid-Skene 74.5%.
+
+![S_Adult accuracy on all gold items and on the gold items that have votes](figures/s_adult.png)
+
+Dawid-Skene needs fewer votes than majority vote once there are at least two votes per item. On the D_PosSent dataset, Dawid-Skene with 5 votes per item (91.1%) beats majority vote with 10 (87.6%). The gain comes from learning which crowd workers are reliable, so it disappears when the voters are equally good.
+
+![Accuracy against votes per item](figures/votes_per_item.png)
+
+## What simulations say
+
+Two simulations sit alongside the measurements. They are models with stated assumptions, not measurements of real judges.
+
+The first gives judge panels a set share of common errors. With equal judges that are each right 70% of the time and share half their errors, 15 judges are worth about 2.4 independent ones, and judges beyond the fifth add almost nothing. Kim et al. (ICML 2025) measured the underlying effect on more than 350 real LLMs: when two models are both wrong, they pick the same wrong answer far more often than chance would. `select-panel` exists to measure it for the judges and task at hand.
 
 ![Simulated majority-vote accuracy against panel size, by share of shared errors](figures/shared_errors.png)
 
-A simulation. 1,000 items with three labels. Every judge is right on 70% of the items. The share of shared errors is the probability that a judge follows the panel instead of its own draw, both for which items it gets wrong and for which wrong label it gives. The band is one standard deviation over 30 repetitions.
+The second splits the run-to-run noise of a pass or fail eval into an item part, an agent part and a judge part, and compares designs that cost the same 900 judge calls. 900 items judged once give an interval of ±3.3 points, while 100 items judged nine times give ±6.3 to ±8.9. So extra calls usually buy more on new items than on repeats.
 
-- With independent errors, majority-vote accuracy rises from 69.6% with 1 judge to 99.2% with 15.
-- With a 25% share it reaches 94.4% with 15 judges.
-- With a 50% share it stays between 78.1% and 79.1% from 5 judges on. Judges 6 to 15 add nothing.
-- With a 100% share every judge gives the same vote, and the panel scores like one judge.
-- Two judges score like one judge at every share (69.8% against 69.6% with independent errors). A random tie-break removes the gain of the second vote.
+Both sets of tables are in [`results/report.md`](results/report.md) and [`results/noise.md`](results/noise.md), with their assumptions.
 
-Dawid-Skene is not drawn, because its line lies on the majority-vote line. With equal judges it has no reliable voter to find. At a 50% share and 15 judges, D&S scores 77.57 ± 1.35 and MV scores 78.18 ± 1.24. D&S helps when the judges differ and their errors are independent: with one judge at 90% and the others at 55%, a panel of 3 scores 88.97 ± 1.82 with D&S and 78.94 ± 1.22 with MV (`results/report.md`, section 4).
+## Run it
 
-### 5. What n judges with shared errors are worth in independent judges
+Python 3.12 or later.
 
-![The independent panel size with the same accuracy as n judges with shared errors](figures/effective_judges.png)
+```bash
+python -m venv .venv && .venv/bin/pip install -e '.[test]'
+.venv/bin/python -m pytest -q
 
-For each panel, the figure gives the size of the panel with independent errors that reaches the same majority-vote accuracy.
+# crowd data: fetch, reproduce Table 6 (exits 1 on a mismatch), redraw the figures
+.venv/bin/verdict-aggregation fetch
+.venv/bin/verdict-aggregation reproduce
+.venv/bin/verdict-aggregation figures --out figures
 
-| Share of shared errors | 3 judges are worth | 5 judges | 9 judges | 15 judges |
-|---|---|---|---|---|
-| 0% | 3.0 | 5.0 | 9.0 | 15.0 |
-| 25% | 2.8 | 4.2 | 6.0 | 7.7 |
-| 50% | 2.1 | 2.5 | 2.6 | 2.4 |
-| 75% | 1.4 | 1.3 | 1.1 | 1.2 |
-| 100% | 1.0 | 1.1 | 1.0 | 1.2 |
+# MT-bench: fetch, reproduce Table 5, regenerate the committed calibration report
+.venv/bin/verdict-aggregation mtbench fetch
+.venv/bin/verdict-aggregation mtbench reproduce
+.venv/bin/verdict-aggregation mtbench --run runs/gpt-6.1-sol report
 
-Reading: at a 50% share, 15 judges are worth about 2.4 independent judges. Ten judges are worth 6.5 independent judges at a 25% share, 2.5 at a 50% share, and 1.1 to 1.2 at a 75% or 100% share. So the worth of ten runs of one judge depends on how many of its errors repeat from run to run. This repository does not measure that share for any real judge.
+# the panel example above, from committed files only
+.venv/bin/verdict-aggregation mtbench export --panel runs --sample runs/gpt-6.1-sol/sample.jsonl \
+    --out results/panel-example/input --with-gpt4
+.venv/bin/verdict-aggregation select-panel results/panel-example/input/votes.csv \
+    results/panel-example/input/truth.csv --max-size 2 --calls-per-verdict 2 --out results/panel-example
 
-Assumptions behind the figure:
-
-- It uses the simulation of finding 4: equal judges at 70% accuracy, three labels, 1,000 items, 30 repetitions, a fixed seed.
-- The reference is the 0% line at odd panel sizes, with linear interpolation between them. Even sizes are left out of the reference, because the 0% line is flat between 1 and 2 judges.
-- The figure shows odd panel sizes. The band repeats the computation at the mean accuracy minus and plus one standard deviation.
-- The values of 1.1 to 1.2 at a 100% share are simulation noise around 1. The computation cannot return less than 1 or more than 15.
-
-### 6. At an equal number of judge calls, more items narrow the interval most
-
-![95% interval half-width of the pass rate for six designs with 900 judge calls](figures/noise_budget.png)
-
-A simulation of a pass or fail eval. Each item gets several agent runs, and each answer gets several judge runs. A nested analysis of variance splits the variance of one verdict into an item part, an agent part and a judge part. The figure applies those parts to six designs that each cost 900 judge calls.
-
-- 900 items with one run each give ± 3.3 points in both scenarios. 100 items with 9 runs each give ± 6.3 to ± 8.9 points.
-- At a fixed number of items, the larger noise source decides where repeats go. When the agent is the noisier part, 300 items with 3 agent runs give ± 4.7 points, and 300 items with 3 judge runs give ± 5.3 points.
-- When the judge is the noisier part, the two choices are equal: ± 4.3 points each. A new agent run also draws a new judge verdict, so it averages both sources.
-
-Limit: the comparison counts judge calls only. An agent run usually costs more than a judge call, and a new item costs the work of writing it. The two scenarios are assumptions (`results/noise.md`), not measured evals. The bars carry no interval of their own: each half-width is computed from variance parts estimated once, on 20,000 simulated items.
-
-## What this means for a judge panel
-
-1. **Count independent judges, not judge calls.** In the simulation, a panel whose judges share half of their errors is worth about 2.5 independent judges at any size from 5 to 15. Limit: the share of shared errors of real LLM judges is not measured here.
-2. **Do not stop at two judges.** With a random tie-break, two judges score like one judge at every share in the simulation. Limit: this holds for equal judges and a random tie-break. Larger even panels do gain: with independent errors, 4 judges score 85.2% and 3 judges score 81.5%.
-3. **Use Dawid-Skene when judges differ in quality.** On the crowd data it reaches the accuracy of majority vote with about half the votes. Limit: it does not correct shared errors, and with equal judges it gives no gain.
-4. **Spend extra calls on new items first.** Repeat the agent or the judge only when the item set cannot grow, and then repeat the noisier one. Limit: this follows from two simulated scenarios and from a cost model that counts judge calls only.
-
-## How to run it
-
-```
-env -u PYTHONPATH python3 -m venv .venv
-env -u PYTHONPATH .venv/bin/python -m pip install -e '.[test]'
-env -u PYTHONPATH .venv/bin/python -m pytest -q
-env -u PYTHONPATH .venv/bin/verdict-aggregation fetch
-env -u PYTHONPATH .venv/bin/verdict-aggregation reproduce
-env -u PYTHONPATH .venv/bin/verdict-aggregation figures --out figures
+# combine saved votes from any source (CSV with item,worker,label)
+.venv/bin/verdict-aggregation aggregate examples/votes.csv --method 'D&S'
 ```
 
-`fetch` downloads the published archive and checks its SHA-256. `reproduce` recomputes Table 6 and exits 1 on a mismatch. `figures` recomputes the data of every figure and writes the six PNG files. It needs the fetched data and takes about one minute. `report`, `psychometrics` and `noise` write the tables in `results/`.
+None of these commands calls a model. To judge with a new model:
 
-### Aggregate saved votes
-
+```bash
+.venv/bin/verdict-aggregation mtbench --run runs/my-judge sample --per-stratum 10
+.venv/bin/verdict-aggregation mtbench --run runs/my-judge judge --model MODEL --backend api
+.venv/bin/verdict-aggregation mtbench --run runs/my-judge report
 ```
-env -u PYTHONPATH .venv/bin/verdict-aggregation aggregate examples/votes.csv --method 'D&S'
-```
 
-The CSV header is `item,worker,label`. Each item and worker pair votes once. The example file is synthetic and is not a measurement of judges.
+`--backend api` calls any OpenAI-compatible endpoint set by `JUDGE_BASE_URL`, `JUDGE_API_KEY`, `JUDGE_API` (`chat` or `responses`) and `JUDGE_KEY_HEADER`. `--backend hermes` runs each call as a fresh [Hermes Agent](https://github.com/NousResearch/hermes-agent) session with a ChatGPT Codex login. Several judges can share one sample with `--sample`. The judge command saves each call as it goes, stops after five failures in a row and resumes where it left off.
 
-The JSON output holds a verdict, a posterior, the tied labels and an unvoted flag per item. `--seed` fixes the random choice among maxima (tolerance 1e-12), as in the scoring rule above. `--items` adds items with no vote. Those receive a random label from the `--labels` universe, or from the observed labels. A missing vote is not a negative vote. D&S runs 20 EM iterations from an initial quality of 0.7.
+## Limits
 
-## Limits that change the interpretation
-
-- The panel and noise results are simulations with stated assumptions. No LLM judge and no agent ran. They show what follows if judges share errors to a given degree. They do not show to what degree real judges do.
-- The simulated judges are equal, at 70% accuracy, on three labels. Other accuracies and label counts give other numbers, and they are not simulated here.
-- D&S estimates a confusion matrix per voter from the votes alone. It does not verify reliability against an independent reference. Shared errors can defeat both methods.
-- The crowd datasets are human votes on classification tasks. They are not LLM verdicts on agent traces.
-- `results/psychometrics.md` holds a GLAD item response model. It is a new implementation with its own optimiser. Its values are close to the paper and are not a reproduction of it.
+- The MT-bench calibration covers 121 items and six of eight categories, with one judge at one reasoning setting. The judge prompt is sent as a user message because the Hermes session has its own system prompt.
+- The MT-bench human reference is noisy, and on many judged items it is a single person's vote.
+- The crowd datasets are human votes on classification tasks, not LLM verdicts.
+- The panel example has two judges and cannot show the value of mixing model families. That needs the larger run.
+- Dawid-Skene learns each voter's reliability from the votes alone. It cannot correct mistakes that all voters share.
 
 ## Sources
 
-Data and reference code: Zheng et al., [Truth Inference in Crowdsourcing](https://zhydhkcws.github.io/crowd_truth_inference/), VLDB 2017. Methods: Dawid and Skene (1979), Whitehill et al. GLAD (2009), Krippendorff alpha (2011). The downloaded datasets stay out of Git. Detailed tables are in `results/`.
+- Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023, [arXiv:2306.05685](https://arxiv.org/abs/2306.05685). Human votes and GPT-4 verdicts from `lmsys/mt_bench_human_judgments` (CC BY 4.0); judge prompts, questions and reference answers from [FastChat](https://github.com/lm-sys/FastChat) at commit `587d5cf` (Apache-2.0).
+- Zheng et al., "Truth Inference in Crowdsourcing: Is the Problem Solved?", VLDB 2017. Crowd datasets and reference code from the authors' page.
+- Dawid and Skene (1979); Whitehill et al., GLAD (2009); Kim et al., "Correlated Errors in Large Language Models", ICML 2025.
+
+Downloaded data stays out of Git. `runs/gpt-6.1-sol/sample.jsonl` and `results/panel-example/input/` contain MT-bench conversations and labels under CC BY 4.0.
