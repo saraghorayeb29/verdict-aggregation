@@ -1,0 +1,132 @@
+"""Command line for the calibration protocol: fetch, reproduce, sample, judge, report."""
+import argparse
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from judge_calibration import data, judge, report, stats
+
+
+def cmd_fetch(args: argparse.Namespace) -> None:
+    data.fetch(args.data)
+    print(f"{len(data.FILES)} files in {args.data}, all hashes match")
+
+
+def cmd_reproduce(args: argparse.Namespace) -> None:
+    human, gpt4 = data.load_votes(args.data)
+    table, all_match = report.reproduction_table(human, gpt4)
+    print(table)
+    raise SystemExit(0 if all_match else 1)
+
+
+def cmd_sample(args: argparse.Namespace) -> None:
+    """A seeded sample of items with a human majority label, the same number per category and turn."""
+    human, _ = data.load_votes(args.data)
+    items = data.reference_items(human, data.read_jsonl(args.data / "question.jsonl"))
+    picked = items.groupby(["category", "turn"], group_keys=False).sample(n=args.per_stratum, random_state=args.seed)
+    args.run.mkdir(parents=True, exist_ok=True)
+    picked.sort_values("item_id").to_json(args.run / "sample.jsonl", orient="records", lines=True)
+    print(f"{len(picked)} items from {len(items)} with a human majority label -> {args.run / 'sample.jsonl'}")
+
+
+def cmd_judge(args: argparse.Namespace) -> None:
+    prompts = {p["name"]: p for p in data.read_jsonl(args.data / "judge_prompts.jsonl")}
+    references = {r["question_id"]: r["choices"][0]["turns"] for r in data.read_jsonl(args.data / "reference_answer.jsonl")}
+    items = data.read_jsonl(args.run / "sample.jsonl")[: args.limit]
+    calls = [{"item_id": item["item_id"], "order": order, "prompt": judge.build_prompt(item, order, prompts, references)}
+             for item in items for order in ("original", "swapped")]
+    judge.run_judge(calls, args.run / "judgments.jsonl", args.model, args.reasoning, args.workers, args.timeout)
+    recorded = judge.read_judgments(args.run / "judgments.jsonl")
+    print(f"{int(recorded['verdict'].notna().sum())} of {len(calls)} calls have a parsed verdict")
+
+
+def cmd_report(args: argparse.Namespace) -> None:
+    human, gpt4 = data.load_votes(args.data)
+    sample = pd.DataFrame(data.read_jsonl(args.run / "sample.jsonl"))
+    calls = judge.read_judgments(args.run / "judgments.jsonl")
+    wide = calls.pivot(index="item_id", columns="order", values="verdict")
+    combined = [judge.combine(row.get("original"), row.get("swapped")) for row in wide.to_dict("records")]
+    verdicts = pd.DataFrame({"item_id": wide.index, "judge": [c[0] for c in combined]})
+    frame = sample.merge(verdicts, on="item_id", how="left").merge(
+        gpt4[[*data.KEY, "label"]].rename(columns={"label": "gpt4_2023"}), on=data.KEY, how="left")
+    judged = frame.dropna(subset=["judge"])
+    model = calls["model"].dropna().iloc[0]
+    table, _ = report.reproduction_table(human, gpt4)
+    by_category = stats.zones(judged, "judge", "category", args.replicates)
+    by_turn = stats.zones(judged, "judge", "turn", args.replicates)
+    text = f"""# Judge calibration report
+
+Judge under calibration: `{model}`, run through Hermes Agent. Reference: majority vote of expert human labelers on MT-bench.
+
+## 1. Reproduction of the published result
+
+Agreement as defined in Zheng et al. 2023, computed from the released votes and compared with their Table 5.
+
+{table}
+
+## 2. Calibration on the sample
+
+{len(judged)} of {len(frame)} sampled items have a verdict in both answer orders. Intervals are 95% and resample questions.
+
+{report.coverage_table(frame)}
+
+{report.judge_block(model, stats.summary(judged, 'judge', args.replicates))}
+{report.judge_block('GPT-4 pairwise, 2023 release, same items', stats.summary(judged, 'gpt4_2023', args.replicates))}
+## 3. Drift zones
+
+A segment is a drift zone when its whole kappa interval is below the overall kappa.
+
+{report.zone_table(by_category, 'category')}
+
+{report.zone_table(by_turn, 'turn')}
+
+## 4. Position consistency
+
+{report.position_block(calls)}
+"""
+    (args.run / "report.md").write_text(text)
+    (args.run / "report.json").write_text(json.dumps({
+        "model": model, "items": len(judged), "judge": stats.summary(judged, "judge", args.replicates),
+        "gpt4_2023": stats.summary(judged, "gpt4_2023", args.replicates),
+        "by_category": by_category.to_dict("records"), "by_turn": by_turn.to_dict("records")}, indent=1))
+    print(text)
+
+
+def cmd_figures(args: argparse.Namespace) -> None:
+    from judge_calibration import figures
+
+    for path in figures.make_figures(args.run, args.out or args.run / "figures"):
+        print(path)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="judge-calibration", description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--run", type=Path, default=Path("runs/default"))
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("fetch", help="download the pinned inputs").set_defaults(run_command=cmd_fetch)
+    commands.add_parser("reproduce", help="recompute Table 5 of Zheng et al. 2023").set_defaults(run_command=cmd_reproduce)
+    sample = commands.add_parser("sample", help="draw the calibration sample")
+    sample.add_argument("--per-stratum", type=int, default=10)
+    sample.add_argument("--seed", type=int, default=20261115)
+    sample.set_defaults(run_command=cmd_sample)
+    judging = commands.add_parser("judge", help="run the judge on the sample; rerun to resume")
+    judging.add_argument("--model", required=True)
+    judging.add_argument("--reasoning", default="low")
+    judging.add_argument("--workers", type=int, default=4)
+    judging.add_argument("--timeout", type=int, default=300)
+    judging.add_argument("--limit", type=int, default=None, help="judge only the first N sampled items")
+    judging.set_defaults(run_command=cmd_judge)
+    reporting = commands.add_parser("report", help="write report.md and report.json")
+    reporting.add_argument("--replicates", type=int, default=2000)
+    reporting.set_defaults(run_command=cmd_report)
+    figures = commands.add_parser("figures", help="draw the figures of a run from its report.json and judgments.jsonl")
+    figures.add_argument("--out", type=Path, default=None, help="directory for the PNG files; default RUN/figures")
+    figures.set_defaults(run_command=cmd_figures)
+    args = parser.parse_args()
+    args.run_command(args)
+
+
+if __name__ == "__main__":
+    main()
