@@ -8,8 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from judge_calibration import judge
-from judge_calibration.data import LABELS
+from verdict_aggregation.mtbench import judge
+from verdict_aggregation.mtbench.data import LABELS
 
 JUDGE_COLOUR, GPT4_COLOUR, GREY = "#1f4e79", "#c0504d", "#7f7f7f"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150})

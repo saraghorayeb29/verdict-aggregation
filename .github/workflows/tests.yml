@@ -12,13 +12,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest -q
       - name: Reproduce the published table from the pinned public data
         run: |
           verdict-aggregation fetch
           verdict-aggregation reproduce
+      - name: Reproduce the MT-bench human agreement table from the pinned public data
+        run: |
+          verdict-aggregation mtbench fetch
+          verdict-aggregation mtbench reproduce
       - name: Run the two prototypes
         run: |
           verdict-aggregation psychometrics

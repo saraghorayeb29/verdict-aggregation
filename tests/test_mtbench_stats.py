@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from judge_calibration import stats
+from verdict_aggregation.mtbench import stats
 
 
 def frame(pairs, questions=None):

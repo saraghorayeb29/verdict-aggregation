@@ -2,7 +2,7 @@ import json
 
 import pandas as pd
 
-from judge_calibration import data, judge, report
+from verdict_aggregation.mtbench import data, judge, report
 
 PROMPTS = {
     "pair-v2": {"system_prompt": "SYS", "prompt_template": "Q:{question} A:{answer_a} B:{answer_b}"},

@@ -1,8 +1,8 @@
 """Render the calibration report as markdown from the agreement statistics."""
 import pandas as pd
 
-from judge_calibration import stats
-from judge_calibration.data import LABELS
+from verdict_aggregation.mtbench import stats
+from verdict_aggregation.mtbench.data import LABELS
 
 PAPER_TABLE_5 = {  # Zheng et al. 2023, Table 5: (turn, pair, setup) -> (agreement %, votes)
     (1, "GPT-4 pairwise vs human", "S1"): (66, 1343), (1, "GPT-4 pairwise vs human", "S2"): (85, 859),

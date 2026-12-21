@@ -1,7 +1,7 @@
 """The figure command draws from the committed run without a model call and writes three PNG files."""
 from pathlib import Path
 
-from judge_calibration import figures
+from verdict_aggregation.mtbench import figures
 
 RUN = Path(__file__).resolve().parent.parent / "runs" / "gpt-6.1-sol"
 

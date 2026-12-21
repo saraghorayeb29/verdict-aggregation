@@ -1,5 +1,6 @@
 """Command line: fetch the data, reproduce the published table, and write the reports."""
 import argparse
+import sys
 from pathlib import Path
 
 from verdict_aggregation import data, experiments, irt, simulation, variance
@@ -195,6 +196,10 @@ def cmd_figures(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["mtbench"]:
+        from verdict_aggregation.mtbench import cli as mtbench
+        mtbench.main(sys.argv[2:])
+        return
     parser = argparse.ArgumentParser(prog="verdict-aggregation", description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
     commands = parser.add_subparsers(dest="command", required=True)
@@ -219,6 +224,7 @@ def main() -> None:
     figures = commands.add_parser("figures", help="recompute and write the README figures")
     figures.add_argument("--out", type=Path, default=Path("figures"))
     figures.set_defaults(run=cmd_figures)
+    commands.add_parser("mtbench", help="LLM judges on MT-bench: fetch, reproduce, sample, judge, report, figures (see mtbench -h)")
     args = parser.parse_args()
     args.run(args)
 

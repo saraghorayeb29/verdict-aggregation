@@ -4,7 +4,7 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 
-from judge_calibration.data import KEY, LABELS
+from verdict_aggregation.mtbench.data import KEY, LABELS
 
 
 def confusion(reference: pd.Series, judge: pd.Series) -> np.ndarray:

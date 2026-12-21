@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from judge_calibration import data, judge, report, stats
+from verdict_aggregation.mtbench import data, judge, report, stats
 
 
 def cmd_fetch(args: argparse.Namespace) -> None:
@@ -94,15 +94,15 @@ A segment is a drift zone when its whole kappa interval is below the overall kap
 
 
 def cmd_figures(args: argparse.Namespace) -> None:
-    from judge_calibration import figures
+    from verdict_aggregation.mtbench import figures
 
     for path in figures.make_figures(args.run, args.out or args.run / "figures"):
         print(path)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(prog="judge-calibration", description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data"))
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="verdict-aggregation mtbench", description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("data/mtbench"))
     parser.add_argument("--run", type=Path, default=Path("runs/default"))
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("fetch", help="download the pinned inputs").set_defaults(run_command=cmd_fetch)
@@ -124,7 +124,7 @@ def main() -> None:
     figures = commands.add_parser("figures", help="draw the figures of a run from its report.json and judgments.jsonl")
     figures.add_argument("--out", type=Path, default=None, help="directory for the PNG files; default RUN/figures")
     figures.set_defaults(run_command=cmd_figures)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.run_command(args)
 
 
