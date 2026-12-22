@@ -12,15 +12,33 @@ The toolkit does three things:
 - Calibrates one judge against humans on MT-bench, with chance-corrected agreement, per-class results and an answer-order check.
 - Compares two ways to combine votes, majority vote and the Dawid-Skene model, on four public crowdsourcing datasets, reproducing a published table first.
 
-## Do judges share mistakes on open-ended answers? A 50-item pilot
+## Do judges share mistakes on open-ended answers?
 
-The studies above measure shared mistakes on fixed-answer tasks. A pre-registered pilot asks whether the same happens when judges compare two free-text answers. Thirteen judges from three families (five GPT, five Claude and two Gemini models judged in 2026, plus the GPT-4 verdicts released in 2023) judged 50 MT-bench items on which all expert humans agreed. Plan: [`PLAN.md`](studies/open_ended_shared_errors/PLAN.md); results: [`RESULTS.md`](studies/open_ended_shared_errors/RESULTS.md).
+I ran the same test on two sets of answer pairs. Each judge read two free-text answers to the same question, in both orders, and said which was better. I counted a judge as wrong when it disagreed with a label that all the human raters agreed on.
 
-- The 13 judges were worth 1.92 independent judges (95% CI 1.48 to 3.10, Kish formula as in Kohli 2026), close to the 2 that Kohli measured on NLI.
-- Cross-family pairs shared mistakes almost as often as same-family pairs: both wrong on 35% against 41% of the items where either was wrong (gap 0.06, CI -0.05 to 0.17). When two judges were both wrong, they gave the same wrong label about 90% of the time.
-- Accuracy against the experts ranged from 0.82 to 0.94; each judge was wrong on only 3 to 9 items, so the intervals are wide.
+| | MT-bench | HelpSteer3 |
+|---|---|---|
+| Answer pairs | 446 | 400 |
+| Judges | 13 | 12 |
+| Accuracy of single judges | 0.80 to 0.89 | 0.61 to 0.79 |
+| Accuracy of the majority vote | 0.88 | 0.79 [0.75, 0.83] |
+| Judges are worth this many independent judges | 1.61 [1.48, 1.78] | 1.57 [1.47, 1.69] |
+| Both wrong when either is wrong, same family | 0.52 [0.46, 0.58] | 0.60 [0.55, 0.65] |
+| Both wrong when either is wrong, different families | 0.47 [0.40, 0.54] | 0.52 [0.47, 0.58] |
 
-The interval for the family gap includes both zero and a gap of 0.10, so the pre-registered rule says to repeat the study on all 446 consensus items before drawing a conclusion.
+Brackets are 95% intervals. In both studies a dozen judges carried about as much information as one or two independent ones, and the majority vote did no better than the best single judge. Judges from different families shared slightly fewer mistakes, but still about half of them.
+
+**MT-bench.** The judges were five GPT, five Claude and two Gemini models, plus the GPT-4 verdicts released in 2023. These pairs were easy: all 13 judges were right on 276 of the 446. The answers come from 2023 chatbots and may be in the judges' training data. Plan: [`PLAN_FULL.md`](studies/open_ended_shared_errors/PLAN_FULL.md). Results: [`RESULTS_FULL.md`](studies/open_ended_shared_errors/RESULTS_FULL.md). A [50-item pilot](studies/open_ended_shared_errors/RESULTS.md) came first.
+
+**HelpSteer3.** I repeated the test on newer pairs, half of which were close calls for the human raters, with the same judges except GPT-4 2023. With two judges per family, so that no family dominates, the both-wrong rate was 0.61 [0.55, 0.67] in the same family and 0.53 [0.47, 0.59] across families. Plan: [`PLAN.md`](studies/helpsteer3_shared_errors/PLAN.md). Results: [`RESULTS.md`](studies/helpsteer3_shared_errors/RESULTS.md).
+
+| HelpSteer3, two judges per family | Clear pairs (200) | Close pairs (200) |
+|---|---|---|
+| Accuracy of the majority vote | 0.90 [0.86, 0.94] | 0.66 [0.59, 0.72] |
+| Both wrong, same family | 0.53 [0.41, 0.65] | 0.65 [0.58, 0.71] |
+| Both wrong, different families | 0.47 [0.35, 0.58] | 0.56 [0.49, 0.62] |
+
+The close pairs need care. There the human preference was often slight, so the label itself may be wrong, and then every good judge looks wrong at once. All 12 judges missed 27 of the 200 close pairs, and on 19 of those the overall human preference was only "slightly better". The clear pairs are the safer evidence, and they look much like MT-bench. HelpSteer3 has been public since 2025, so it may be in the training data too.
 
 ## Picking a judge panel
 
@@ -133,6 +151,10 @@ python -m venv .venv && .venv/bin/pip install -e '.[test]'
 .venv/bin/verdict-aggregation select-panel results/panel-example/input/votes.csv \
     results/panel-example/input/truth.csv --max-size 2 --calls-per-verdict 2 --out results/panel-example
 
+# the open-ended studies, from committed judgments (the first one also needs the mtbench fetch above)
+PATH=".venv/bin:$PATH" sh studies/open_ended_shared_errors/full/regenerate.sh
+PATH=".venv/bin:$PATH" sh studies/helpsteer3_shared_errors/regenerate.sh
+
 # combine saved votes from any source (CSV with item,worker,label)
 .venv/bin/verdict-aggregation aggregate examples/votes.csv --method 'D&S'
 ```
@@ -158,6 +180,7 @@ None of these commands calls a model. To judge with a new model:
 ## Sources
 
 - Zheng, Chiang, Sheng et al. "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena." NeurIPS 2023 Datasets and Benchmarks Track. [arXiv:2306.05685](https://arxiv.org/abs/2306.05685). Human votes and GPT-4 verdicts from `lmsys/mt_bench_human_judgments` (CC BY 4.0); judge prompts, questions and reference answers from [FastChat](https://github.com/lm-sys/FastChat) at commit `587d5cf` (Apache-2.0).
+- Wang, Zeng, Delalleau et al. "HelpSteer3-Preference: Open Human-Annotated Preference Data across Diverse Tasks and Languages." 2025. [arXiv:2505.11475](https://arxiv.org/abs/2505.11475). Human preferences from [`nvidia/HelpSteer3`](https://huggingface.co/datasets/nvidia/HelpSteer3) (CC BY 4.0).
 - Zheng et al. "Truth Inference in Crowdsourcing: Is the Problem Solved?" PVLDB 10(5), 2017. [Paper](https://www.vldb.org/pvldb/vol10/p541-zheng.pdf). Crowd datasets and reference code from the [authors' page](https://zhydhkcws.github.io/crowd_truth_inference/).
 - Verga, Hofstatter, Althammer et al. "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models." 2024. [arXiv:2404.18796](https://arxiv.org/abs/2404.18796).
 - Kohli. "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels." 2026. [arXiv:2605.29800](https://arxiv.org/abs/2605.29800).
@@ -165,4 +188,4 @@ None of these commands calls a model. To judge with a new model:
 - Dawid, Skene. "Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm." Journal of the Royal Statistical Society, Series C (Applied Statistics) 28(1), 1979. [doi:10.2307/2346806](https://doi.org/10.2307/2346806).
 - Whitehill et al. "Whose Vote Should Count More: Optimal Integration of Labels from Labelers of Unknown Expertise." NIPS 2009. [Paper](https://papers.nips.cc/paper/3644-whose-vote-should-count-more-optimal-integration-of-labels-from-labelers-of-unknown-expertise).
 
-Downloaded data stays out of Git. `runs/gpt-6.1-sol/sample.jsonl` and `results/panel-example/input/` contain MT-bench conversations and labels under CC BY 4.0.
+Downloaded data stays out of Git. `runs/gpt-6.1-sol/`, `results/panel-example/input/` and `studies/open_ended_shared_errors/` contain MT-bench conversations and labels under CC BY 4.0. `studies/helpsteer3_shared_errors/` contains labels derived from HelpSteer3 under CC BY 4.0, without the conversations.

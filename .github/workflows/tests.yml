@@ -45,6 +45,11 @@ jobs:
           S=studies/helpsteer3_shared_errors
           verdict-aggregation mtbench helpsteer3-sample --out $S/sample.jsonl
           git diff --exit-code $S/sample.jsonl
+      - name: Regenerate the HelpSteer3 shared-errors results from the committed judgments, and fail if they changed
+        run: |
+          S=studies/helpsteer3_shared_errors
+          sh $S/regenerate.sh
+          git diff --exit-code $S/input $S/results
       - name: Run the two prototypes
         run: |
           verdict-aggregation psychometrics
