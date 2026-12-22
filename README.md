@@ -1,12 +1,16 @@
 # Verdict aggregation
 
-Most LLM evaluations end with a judge: a model that reads an answer and says whether it is good, or which of two answers is better. Teams then have to decide which judge to trust, whether to use several, and how to combine their verdicts. This repository is a small toolkit for those three decisions, tested on public data with human labels.
+If you ask several AI judges, are you getting several opinions or the same one repeated?
 
-It does three things:
+Many LLM evaluations end with a model that grades the answers (Zheng et al., 2023), and a common fix for one judge's bias is a panel. Verga et al. (2024) found that three smaller models from different families agreed with human judgments better than GPT-4 alone. A panel only helps if its judges make different mistakes, though. Kim et al. (2025) found that on one leaderboard, two models that are both wrong agree 60% of the time, and Kohli (2026) measured a panel of nine frontier judges as worth about two independent votes.
 
-- **Picks a judge panel.** Give it items with human labels and the verdicts of several judges, and it ranks every combination of up to five judges by accuracy and cost. It also reports how often each pair of judges gets the same items wrong, since a second judge that repeats the first one's mistakes adds little.
-- **Calibrates one judge against humans** on MT-bench, with chance-corrected agreement, per-class results and an answer-order check.
-- **Compares two ways to combine votes**, majority vote and the Dawid-Skene model, on four public crowdsourcing datasets, reproducing a published table first.
+This repository measures that overlap and what it costs. It first reproduces all 8 accuracy cells of Table 6 in Zheng et al. (VLDB 2017), a standard comparison of vote-combining methods, and the replication shows that on the S_Adult dataset 78% of gold items have no vote, so the published accuracy mostly counts random labels. A simulation of judges that share half their errors puts 15 of them at about 2.4 independent judges, inside the 1.94 to 2.48 range Kohli measured across datasets and prompts. On MT-bench, the two judges here are both wrong on 40% of the items where either one is wrong. The panel tool is demonstrated on those two judges and 121 items, so it shows how the tool works, not which model families mix best.
+
+The toolkit does three things:
+
+- Picks a judge panel. Give it items with human labels and the verdicts of several judges, and it ranks every combination of up to five judges by accuracy and cost. It also reports how often each pair of judges gets the same items wrong, since a second judge that repeats the first one's mistakes adds little.
+- Calibrates one judge against humans on MT-bench, with chance-corrected agreement, per-class results and an answer-order check.
+- Compares two ways to combine votes, majority vote and the Dawid-Skene model, on four public crowdsourcing datasets, reproducing a published table first.
 
 ## Picking a judge panel
 
@@ -85,7 +89,9 @@ Dawid-Skene needs fewer votes than majority vote once there are at least two vot
 
 Two simulations sit alongside the measurements. They are models with stated assumptions, not measurements of real judges.
 
-The first gives judge panels a set share of common errors. With equal judges that are each right 70% of the time and share half their errors, 15 judges are worth about 2.4 independent ones, and judges beyond the fifth add almost nothing. Real judges behave much the same way. Kohli (2026) measured 2.0 to 2.4 effective votes for a panel of nine frontier LLMs, and Kim et al. (ICML 2025) found that when two models are both wrong, they pick the same wrong answer far more often than chance would.
+The first gives judge panels a set share of common errors. With equal judges that are each right 70% of the time and share half their errors, 15 judges are worth about 2.4 independent ones, and judges beyond the fifth add almost nothing. Real judges behave much the same way. Kohli (2026) measured between 1.94 and 2.48 effective votes for a panel of nine frontier LLMs, depending on the dataset and prompt, and Kim et al. (ICML 2025) found that on one leaderboard, two models that are both wrong give the same answer 60% of the time.
+
+![Simulated panels counted in independent judges](figures/effective_judges.png)
 
 ![Simulated majority-vote accuracy against panel size, by share of shared errors](figures/shared_errors.png)
 
@@ -141,10 +147,12 @@ None of these commands calls a model. To judge with a new model:
 
 ## Sources
 
-- Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023, [arXiv:2306.05685](https://arxiv.org/abs/2306.05685). Human votes and GPT-4 verdicts from `lmsys/mt_bench_human_judgments` (CC BY 4.0); judge prompts, questions and reference answers from [FastChat](https://github.com/lm-sys/FastChat) at commit `587d5cf` (Apache-2.0).
-- Zheng et al., "Truth Inference in Crowdsourcing: Is the Problem Solved?", VLDB 2017. Crowd datasets and reference code from the authors' page.
-- Verga et al., "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models", 2024, [arXiv:2404.18796](https://arxiv.org/abs/2404.18796).
-- Kohli, "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels", 2026, [arXiv:2605.29800](https://arxiv.org/abs/2605.29800).
-- Dawid and Skene (1979); Whitehill et al., GLAD (2009); Kim et al., "Correlated Errors in Large Language Models", ICML 2025.
+- Zheng, Chiang, Sheng et al. "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena." NeurIPS 2023 Datasets and Benchmarks Track. [arXiv:2306.05685](https://arxiv.org/abs/2306.05685). Human votes and GPT-4 verdicts from `lmsys/mt_bench_human_judgments` (CC BY 4.0); judge prompts, questions and reference answers from [FastChat](https://github.com/lm-sys/FastChat) at commit `587d5cf` (Apache-2.0).
+- Zheng et al. "Truth Inference in Crowdsourcing: Is the Problem Solved?" PVLDB 10(5), 2017. [Paper](https://www.vldb.org/pvldb/vol10/p541-zheng.pdf). Crowd datasets and reference code from the [authors' page](https://zhydhkcws.github.io/crowd_truth_inference/).
+- Verga, Hofstatter, Althammer et al. "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models." 2024. [arXiv:2404.18796](https://arxiv.org/abs/2404.18796).
+- Kohli. "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels." 2026. [arXiv:2605.29800](https://arxiv.org/abs/2605.29800).
+- Kim, Garg, Peng et al. "Correlated Errors in Large Language Models." ICML 2025. [arXiv:2506.07962](https://arxiv.org/abs/2506.07962).
+- Dawid, Skene. "Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm." Journal of the Royal Statistical Society, Series C (Applied Statistics) 28(1), 1979. [doi:10.2307/2346806](https://doi.org/10.2307/2346806).
+- Whitehill et al. "Whose Vote Should Count More: Optimal Integration of Labels from Labelers of Unknown Expertise." NIPS 2009. [Paper](https://papers.nips.cc/paper/3644-whose-vote-should-count-more-optimal-integration-of-labels-from-labelers-of-unknown-expertise).
 
 Downloaded data stays out of Git. `runs/gpt-6.1-sol/sample.jsonl` and `results/panel-example/input/` contain MT-bench conversations and labels under CC BY 4.0.
