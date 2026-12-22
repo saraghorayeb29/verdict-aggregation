@@ -271,9 +271,20 @@ def figure(result: dict, path: Path) -> None:
     plt.close(fig)
 
 
+def rounded(value, digits: int = 6):
+    """Floats rounded to 6 decimals, so results.json is the same across platforms whose linear algebra differs in the last bits."""
+    if isinstance(value, float):
+        return round(value, digits)
+    if isinstance(value, dict):
+        return {k: rounded(v, digits) for k, v in value.items()}
+    if isinstance(value, list):
+        return [rounded(v, digits) for v in value]
+    return value
+
+
 def write(result: dict, out: Path) -> str:
     out.mkdir(parents=True, exist_ok=True)
-    (out / "results.json").write_text(json.dumps(result, indent=1) + "\n")
+    (out / "results.json").write_text(json.dumps(rounded(result), indent=1) + "\n")
     text = markdown(result)
     (out / "results.md").write_text(text)
     figure(result, out / "pairs.png")

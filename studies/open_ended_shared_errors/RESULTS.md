@@ -50,7 +50,7 @@ The rule looks at the same-minus-cross gap in the both-wrong rate, 0.06 [-0.05, 
 
 ## Deviations from the plan
 
-- After the run I added a table of calls per judge (`--judgments`: calls, errors, replies without a marker, median reply length, items whose verdict changed with the answer order) to the analysis command, with a test. It is descriptive and was not in the plan. The code for the pre-registered measures is unchanged since the plan commit.
+- After the run I added a table of calls per judge (`--judgments`: calls, errors, replies without a marker, median reply length, items whose verdict changed with the answer order) to the analysis command, with a test. It is descriptive and was not in the plan. The code for the pre-registered measures is unchanged since the plan commit, except that `results.json` now rounds floats to 6 decimals, because CI computed the eigenvalue with a different last digit; no reported number changed.
 - No other deviation: the sample, judges, protocol, analysis set, measures and decision rule are as written.
 
 ## What the pilot shows and does not show

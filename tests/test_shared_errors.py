@@ -158,3 +158,8 @@ def test_calls_summary_counts_errors_missing_markers_and_order_flips(tmp_path):
     [summary] = shared_errors.calls_summary(tmp_path / "judges")
     assert summary == {"judge": "gpt-x", "calls": 6, "errors": 1, "no_verdict_marker": 1, "median_reply_chars": 5,
                        "order_dependent_items": 1, "items": 2}
+
+
+def test_rounded_trims_floats_in_nested_results():
+    assert shared_errors.rounded({"a": [1.8814416274436285, 2], "b": {"c": 0.1234567891}, "d": None}) == \
+        {"a": [1.881442, 2], "b": {"c": 0.123457}, "d": None}
