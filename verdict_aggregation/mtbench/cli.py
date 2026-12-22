@@ -21,13 +21,30 @@ def cmd_reproduce(args: argparse.Namespace) -> None:
 
 
 def cmd_sample(args: argparse.Namespace) -> None:
-    """A seeded sample of items with a human majority label, the same number per category and turn."""
+    """A seeded sample: by default the same number of majority-label items per category and turn; with --consensus,
+    TOTAL items where at least that many experts all agree, the same number per category."""
     human, _ = data.load_votes(args.data)
-    items = data.reference_items(human, data.read_jsonl(args.data / "question.jsonl"))
-    picked = items.groupby(["category", "turn"], group_keys=False).sample(n=args.per_stratum, random_state=args.seed)
+    questions = data.read_jsonl(args.data / "question.jsonl")
+    if args.consensus:
+        items = data.consensus_items(human, questions, args.consensus)
+        share = data.equal_allocation(items["category"].value_counts().to_dict(), args.total)
+        picked = pd.concat(group.sample(n=share[name], random_state=args.seed) for name, group in items.groupby("category"))
+        source = f"where at least {args.consensus} experts voted and all agree"
+    else:
+        items = data.reference_items(human, questions)
+        picked = items.groupby(["category", "turn"], group_keys=False).sample(n=args.per_stratum, random_state=args.seed)
+        source = "with a human majority label"
     args.run.mkdir(parents=True, exist_ok=True)
     picked.sort_values("item_id").to_json(args.run / "sample.jsonl", orient="records", lines=True)
-    print(f"{len(picked)} items from {len(items)} with a human majority label -> {args.run / 'sample.jsonl'}")
+    print(f"{len(picked)} items from {len(items)} {source} -> {args.run / 'sample.jsonl'}")
+
+
+def cmd_shared_errors(args: argparse.Namespace) -> None:
+    from verdict_aggregation.mtbench import shared_errors
+
+    result = shared_errors.analyse(args.votes, args.truth, args.replicates, args.seed, args.threshold)
+    text = shared_errors.write(result, args.out)
+    print(text)
 
 
 def cmd_judge(args: argparse.Namespace) -> None:
@@ -133,7 +150,19 @@ def main(argv: list[str] | None = None) -> None:
     sample = commands.add_parser("sample", help="draw the calibration sample")
     sample.add_argument("--per-stratum", type=int, default=10)
     sample.add_argument("--seed", type=int, default=20261115)
+    sample.add_argument("--consensus", type=int, default=None, metavar="K",
+                        help="only items where at least K experts voted and all gave the same label; stratify by category")
+    sample.add_argument("--total", type=int, default=50, help="with --consensus: items in the sample, split equally by category")
     sample.set_defaults(run_command=cmd_sample)
+    shared = commands.add_parser("shared-errors", help="accuracy, shared mistakes and effective number of judges from votes.csv")
+    shared.add_argument("--votes", type=Path, required=True)
+    shared.add_argument("--truth", type=Path, required=True)
+    shared.add_argument("--out", type=Path, required=True)
+    shared.add_argument("--replicates", type=int, default=10000)
+    shared.add_argument("--seed", type=int, default=20261222)
+    shared.add_argument("--threshold", type=float, default=0.10,
+                        help="practically relevant same-minus-cross-family gap in the both-wrong rate (decision rule)")
+    shared.set_defaults(run_command=cmd_shared_errors)
     judging = commands.add_parser("judge", help="run the judge on the sample; rerun to resume")
     judging.add_argument("--model", required=True)
     judging.add_argument("--reasoning", default="low")

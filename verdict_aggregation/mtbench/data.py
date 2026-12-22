@@ -77,3 +77,21 @@ def reference_items(human: pd.DataFrame, questions: list[dict]) -> pd.DataFrame:
     items = pd.DataFrame(rows)
     items["item_id"] = [f"{r.question_id}-{r.first}-{r.second}-t{r.turn}" for r in items.itertuples()]
     return items
+
+
+def consensus_items(human: pd.DataFrame, questions: list[dict], min_votes: int) -> pd.DataFrame:
+    """Items where at least min_votes experts voted and every one of them gave the same label."""
+    votes = human.groupby(KEY)["label"].agg(["nunique", "size"]).reset_index()
+    agreed = votes[(votes["size"] >= min_votes) & (votes["nunique"] == 1)][KEY]
+    return reference_items(human, questions).merge(agreed, on=KEY)
+
+
+def equal_allocation(available: dict[str, int], total: int) -> dict[str, int]:
+    """The same number of items per stratum; the remainder goes to the largest strata (ties by name), capped at what exists."""
+    share = {name: min(total // len(available), count) for name, count in available.items()}
+    for name in sorted(available, key=lambda n: (-available[n], n)):
+        if sum(share.values()) >= total:
+            break
+        if share[name] < available[name]:
+            share[name] += 1
+    return share
