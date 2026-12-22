@@ -143,3 +143,18 @@ def test_analyse_end_to_end_writes_results(tmp_path):
     text = shared_errors.write(result, tmp_path / "out")
     assert "Decision rule" in text and (tmp_path / "out" / "pairs.png").exists()
     assert json.loads((tmp_path / "out" / "results.json").read_text())["items"] == 39
+
+
+def test_calls_summary_counts_errors_missing_markers_and_order_flips(tmp_path):
+    folder = tmp_path / "judges" / "gpt-x"
+    folder.mkdir(parents=True)
+    rows = [{"item_id": "a", "order": "original", "response": "[[A]]", "verdict": "A"},
+            {"item_id": "a", "order": "swapped", "response": "[[A]]", "verdict": "A"},
+            {"item_id": "b", "order": "original", "error": "HTTP Error 429"},
+            {"item_id": "b", "order": "original", "response": "no marker", "verdict": None},
+            {"item_id": "b", "order": "original", "response": "[[B]]", "verdict": "B"},
+            {"item_id": "b", "order": "swapped", "response": "long [[A]]", "verdict": "A"}]
+    (folder / "judgments.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    [summary] = shared_errors.calls_summary(tmp_path / "judges")
+    assert summary == {"judge": "gpt-x", "calls": 6, "errors": 1, "no_verdict_marker": 1, "median_reply_chars": 5,
+                       "order_dependent_items": 1, "items": 2}

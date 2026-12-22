@@ -29,6 +29,12 @@ jobs:
           verdict-aggregation mtbench export --panel runs --sample runs/gpt-6.1-sol/sample.jsonl --out results/panel-example/input --with-gpt4
           verdict-aggregation select-panel results/panel-example/input/votes.csv results/panel-example/input/truth.csv --max-size 2 --calls-per-verdict 2 --out results/panel-example
           git diff --exit-code runs results/panel-example
+      - name: Regenerate the open-ended shared-errors pilot from its committed judgments, and fail if it changed
+        run: |
+          S=studies/open_ended_shared_errors
+          verdict-aggregation mtbench export --panel $S/judges --sample $S/sample.jsonl --out $S/input --with-gpt4
+          verdict-aggregation mtbench shared-errors --votes $S/input/votes.csv --truth $S/input/truth.csv --judgments $S/judges --out $S/results
+          git diff --exit-code $S/input $S/results/results.json $S/results/results.md
       - name: Run the two prototypes
         run: |
           verdict-aggregation psychometrics

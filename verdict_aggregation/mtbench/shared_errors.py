@@ -165,6 +165,25 @@ def analyse(votes_path: Path, truth_path: Path, replicates: int = 10000, seed: i
     return result
 
 
+def calls_summary(judges_dir: Path) -> list[dict]:
+    """Per judge folder: recorded calls, calls with an error, replies without a verdict marker, the median reply length
+    in characters, and the share of items whose verdict changed with the answer order (judged a tie by the rule)."""
+    from verdict_aggregation.mtbench import judge
+
+    rows = []
+    for folder in sorted(p for p in judges_dir.iterdir() if (p / "judgments.jsonl").exists()):
+        records = [json.loads(line) for line in (folder / "judgments.jsonl").read_text().splitlines() if line.strip()]
+        latest = judge.read_judgments(folder / "judgments.jsonl")
+        wide = latest.pivot(index="item_id", columns="order", values="verdict")
+        flipped = [judge.combine(r.get("original"), r.get("swapped"))[1] for r in wide.to_dict("records")]
+        lengths = sorted(len(r.get("response") or "") for r in records if not r.get("error"))
+        rows.append({"judge": folder.name, "calls": len(records), "errors": sum(1 for r in records if r.get("error")),
+                     "no_verdict_marker": sum(1 for r in records if not r.get("error") and not r.get("verdict")),
+                     "median_reply_chars": lengths[len(lengths) // 2] if lengths else None,
+                     "order_dependent_items": int(sum(flipped)), "items": len(wide)})
+    return rows
+
+
 def fmt(summary: dict, scale: float = 1.0, digits: int = 2) -> str:
     if summary["estimate"] is None:
         return "undefined"
@@ -218,6 +237,11 @@ def markdown(result: dict) -> str:
         "## Decision rule", "",
         f"Same-minus-cross gap in the both-wrong rate: {fmt(result['both_wrong']['same_minus_cross'])}. "
         f"Rule: {result['decision']['verdict']}.", "",
+        *([ "## Calls", "",
+            "| Judge | Calls | Errors | No verdict marker | Median reply, characters | Items whose verdict changed with the order |",
+            "|---|---|---|---|---|---|",
+            *[f"| {c['judge']} | {c['calls']} | {c['errors']} | {c['no_verdict_marker']} | {c['median_reply_chars']} | "
+              f"{c['order_dependent_items']} of {c['items']} |" for c in result["calls"]], ""] if result.get("calls") else []),
         "## Every pair", "",
         "| Judges | Same family | Either wrong | Both wrong | Both-wrong rate | Same wrong label | Phi |", "|---|---|---|---|---|---|---|",
         *[f"| {' + '.join(p['judges'])} | {'yes' if p['same_family'] else 'no'} | {p['either_wrong_items']} | "

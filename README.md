@@ -12,6 +12,16 @@ The toolkit does three things:
 - Calibrates one judge against humans on MT-bench, with chance-corrected agreement, per-class results and an answer-order check.
 - Compares two ways to combine votes, majority vote and the Dawid-Skene model, on four public crowdsourcing datasets, reproducing a published table first.
 
+## Do judges share mistakes on open-ended answers? A 50-item pilot
+
+The studies above measure shared mistakes on fixed-answer tasks. A pre-registered pilot asks whether the same happens when judges compare two free-text answers. Thirteen judges from three families (five GPT, five Claude and two Gemini models judged in 2026, plus the GPT-4 verdicts released in 2023) judged 50 MT-bench items on which all expert humans agreed. Plan: [`PLAN.md`](studies/open_ended_shared_errors/PLAN.md); results: [`RESULTS.md`](studies/open_ended_shared_errors/RESULTS.md).
+
+- The 13 judges were worth 1.92 independent judges (95% CI 1.48 to 3.10, Kish formula as in Kohli 2026), close to the 2 that Kohli measured on NLI.
+- Cross-family pairs shared mistakes almost as often as same-family pairs: both wrong on 35% against 41% of the items where either was wrong (gap 0.06, CI -0.05 to 0.17). When two judges were both wrong, they gave the same wrong label about 90% of the time.
+- Accuracy against the experts ranged from 0.82 to 0.94; each judge was wrong on only 3 to 9 items, so the intervals are wide.
+
+The interval for the family gap includes both zero and a gap of 0.10, so the pre-registered rule says to repeat the study on all 446 consensus items before drawing a conclusion.
+
 ## Picking a judge panel
 
 `select-panel` takes two CSV files: `votes.csv` with one row per item, judge and label, and `truth.csv` with the reference label of each item and an optional group column. Items in the same group are resampled together when computing confidence intervals. On MT-bench a group is one question, because its two turns are not independent.

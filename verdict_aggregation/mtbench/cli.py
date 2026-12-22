@@ -43,6 +43,8 @@ def cmd_shared_errors(args: argparse.Namespace) -> None:
     from verdict_aggregation.mtbench import shared_errors
 
     result = shared_errors.analyse(args.votes, args.truth, args.replicates, args.seed, args.threshold)
+    if args.judgments:
+        result["calls"] = shared_errors.calls_summary(args.judgments)
     text = shared_errors.write(result, args.out)
     print(text)
 
@@ -158,6 +160,7 @@ def main(argv: list[str] | None = None) -> None:
     shared.add_argument("--votes", type=Path, required=True)
     shared.add_argument("--truth", type=Path, required=True)
     shared.add_argument("--out", type=Path, required=True)
+    shared.add_argument("--judgments", type=Path, default=None, help="folder with one run folder per judge, for a table of calls")
     shared.add_argument("--replicates", type=int, default=10000)
     shared.add_argument("--seed", type=int, default=20261222)
     shared.add_argument("--threshold", type=float, default=0.10,
