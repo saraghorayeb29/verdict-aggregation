@@ -1,0 +1,5474 @@
+{
+ "items": 446,
+ "groups": 80,
+ "items_dropped_incomplete": 0,
+ "items_in_truth": 446,
+ "coverage": {
+  "claude-opus-4-7": 446,
+  "claude-opus-4-8": 446,
+  "claude-opus-5": 446,
+  "claude-opus-5-5": 446,
+  "claude-sonnet-4-6": 446,
+  "gemini-3.1-pro-preview": 446,
+  "gemini-4-neon": 446,
+  "gpt-4-2023-released": 446,
+  "gpt-5-mini": 446,
+  "gpt-5.6-sol": 446,
+  "gpt-6-astra": 446,
+  "gpt-6-luna": 446,
+  "gpt-6.1-sol": 446
+ },
+ "replicates": 10000,
+ "seed": 20261222,
+ "judges": [
+  {
+   "judge": "claude-opus-4-7",
+   "family": "Anthropic",
+   "accuracy": {
+    "estimate": 0.85426,
+    "ci": [
+     0.817982,
+     0.888641
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "claude-opus-4-8",
+   "family": "Anthropic",
+   "accuracy": {
+    "estimate": 0.852018,
+    "ci": [
+     0.815849,
+     0.886022
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "claude-opus-5",
+   "family": "Anthropic",
+   "accuracy": {
+    "estimate": 0.858744,
+    "ci": [
+     0.820225,
+     0.894292
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "claude-opus-5-5",
+   "family": "Anthropic",
+   "accuracy": {
+    "estimate": 0.858744,
+    "ci": [
+     0.822869,
+     0.892934
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "claude-sonnet-4-6",
+   "family": "Anthropic",
+   "accuracy": {
+    "estimate": 0.863229,
+    "ci": [
+     0.831435,
+     0.892779
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gemini-3.1-pro-preview",
+   "family": "Google",
+   "accuracy": {
+    "estimate": 0.878924,
+    "ci": [
+     0.842856,
+     0.91147
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gemini-4-neon",
+   "family": "Google",
+   "accuracy": {
+    "estimate": 0.88565,
+    "ci": [
+     0.850815,
+     0.917211
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gpt-4-2023-released",
+   "family": "OpenAI",
+   "accuracy": {
+    "estimate": 0.804933,
+    "ci": [
+     0.759059,
+     0.847222
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gpt-5-mini",
+   "family": "OpenAI",
+   "accuracy": {
+    "estimate": 0.825112,
+    "ci": [
+     0.781815,
+     0.865342
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gpt-5.6-sol",
+   "family": "OpenAI",
+   "accuracy": {
+    "estimate": 0.836323,
+    "ci": [
+     0.796208,
+     0.873181
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gpt-6-astra",
+   "family": "OpenAI",
+   "accuracy": {
+    "estimate": 0.825112,
+    "ci": [
+     0.78211,
+     0.866667
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gpt-6-luna",
+   "family": "OpenAI",
+   "accuracy": {
+    "estimate": 0.818386,
+    "ci": [
+     0.771367,
+     0.86168
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judge": "gpt-6.1-sol",
+   "family": "OpenAI",
+   "accuracy": {
+    "estimate": 0.829596,
+    "ci": [
+     0.788991,
+     0.868535
+    ],
+    "replicates_undefined": 0
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "claude-opus-4-8"
+   ],
+   "same_family": true,
+   "both_wrong_items": 43,
+   "either_wrong_items": 88,
+   "both_wrong": {
+    "estimate": 0.488636,
+    "ci": [
+     0.381579,
+     0.604651
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.790698,
+    "ci": [
+     0.666667,
+     0.904762
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.597384,
+    "ci": [
+     0.480873,
+     0.712591
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "claude-opus-5"
+   ],
+   "same_family": true,
+   "both_wrong_items": 44,
+   "either_wrong_items": 84,
+   "both_wrong": {
+    "estimate": 0.52381,
+    "ci": [
+     0.408157,
+     0.646159
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.772727,
+    "ci": [
+     0.641026,
+     0.888889
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.635265,
+    "ci": [
+     0.513091,
+     0.750384
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "claude-opus-5-5"
+   ],
+   "same_family": true,
+   "both_wrong_items": 41,
+   "either_wrong_items": 87,
+   "both_wrong": {
+    "estimate": 0.471264,
+    "ci": [
+     0.352941,
+     0.607595
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.804878,
+    "ci": [
+     0.676471,
+     0.914286
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.580529,
+    "ci": [
+     0.444712,
+     0.715097
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "claude-sonnet-4-6"
+   ],
+   "same_family": true,
+   "both_wrong_items": 44,
+   "either_wrong_items": 82,
+   "both_wrong": {
+    "estimate": 0.536585,
+    "ci": [
+     0.423077,
+     0.654332
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.818182,
+    "ci": [
+     0.690476,
+     0.926829
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.649306,
+    "ci": [
+     0.533482,
+     0.756425
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gemini-3.1-pro-preview"
+   ],
+   "same_family": false,
+   "both_wrong_items": 37,
+   "either_wrong_items": 82,
+   "both_wrong": {
+    "estimate": 0.45122,
+    "ci": [
+     0.340426,
+     0.571429
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.891892,
+    "ci": [
+     0.787879,
+     0.975
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.567436,
+    "ci": [
+     0.444527,
+     0.68788
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gemini-4-neon"
+   ],
+   "same_family": false,
+   "both_wrong_items": 35,
+   "either_wrong_items": 81,
+   "both_wrong": {
+    "estimate": 0.432099,
+    "ci": [
+     0.319588,
+     0.5625
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.828571,
+    "ci": [
+     0.707317,
+     0.941176
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.55046,
+    "ci": [
+     0.420961,
+     0.68298
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gpt-4-2023-released"
+   ],
+   "same_family": false,
+   "both_wrong_items": 46,
+   "either_wrong_items": 106,
+   "both_wrong": {
+    "estimate": 0.433962,
+    "ci": [
+     0.320892,
+     0.55558
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.717391,
+    "ci": [
+     0.574468,
+     0.846186
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.534345,
+    "ci": [
+     0.400537,
+     0.660739
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gpt-5-mini"
+   ],
+   "same_family": false,
+   "both_wrong_items": 46,
+   "either_wrong_items": 97,
+   "both_wrong": {
+    "estimate": 0.474227,
+    "ci": [
+     0.376467,
+     0.575
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.73913,
+    "ci": [
+     0.6,
+     0.860465
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.57933,
+    "ci": [
+     0.469356,
+     0.683134
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gpt-5.6-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 39,
+   "either_wrong_items": 99,
+   "both_wrong": {
+    "estimate": 0.393939,
+    "ci": [
+     0.288136,
+     0.509809
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.666667,
+    "ci": [
+     0.5,
+     0.814815
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.487103,
+    "ci": [
+     0.351694,
+     0.619113
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gpt-6-astra"
+   ],
+   "same_family": false,
+   "both_wrong_items": 36,
+   "either_wrong_items": 107,
+   "both_wrong": {
+    "estimate": 0.336449,
+    "ci": [
+     0.246032,
+     0.433333
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.638889,
+    "ci": [
+     0.472181,
+     0.805556
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.412049,
+    "ci": [
+     0.290984,
+     0.531704
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gpt-6-luna"
+   ],
+   "same_family": false,
+   "both_wrong_items": 44,
+   "either_wrong_items": 102,
+   "both_wrong": {
+    "estimate": 0.431373,
+    "ci": [
+     0.335872,
+     0.5375
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.681818,
+    "ci": [
+     0.523782,
+     0.822222
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.53066,
+    "ci": [
+     0.411808,
+     0.646518
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-7",
+    "gpt-6.1-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 40,
+   "either_wrong_items": 101,
+   "both_wrong": {
+    "estimate": 0.39604,
+    "ci": [
+     0.300971,
+     0.49573
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.65,
+    "ci": [
+     0.5,
+     0.794118
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.488836,
+    "ci": [
+     0.370644,
+     0.605231
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "claude-opus-5"
+   ],
+   "same_family": true,
+   "both_wrong_items": 53,
+   "either_wrong_items": 76,
+   "both_wrong": {
+    "estimate": 0.697368,
+    "ci": [
+     0.578309,
+     0.807692
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.924528,
+    "ci": [
+     0.826087,
+     1.0
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.791873,
+    "ci": [
+     0.694113,
+     0.87565
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "claude-opus-5-5"
+   ],
+   "same_family": true,
+   "both_wrong_items": 47,
+   "either_wrong_items": 82,
+   "both_wrong": {
+    "estimate": 0.573171,
+    "ci": [
+     0.46988,
+     0.682358
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.914894,
+    "ci": [
+     0.829787,
+     0.980392
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.683092,
+    "ci": [
+     0.581943,
+     0.780769
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "claude-sonnet-4-6"
+   ],
+   "same_family": true,
+   "both_wrong_items": 41,
+   "either_wrong_items": 86,
+   "both_wrong": {
+    "estimate": 0.476744,
+    "ci": [
+     0.366667,
+     0.586667
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.853659,
+    "ci": [
+     0.733333,
+     0.952381
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.587571,
+    "ci": [
+     0.467648,
+     0.69446
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gemini-3.1-pro-preview"
+   ],
+   "same_family": false,
+   "both_wrong_items": 41,
+   "either_wrong_items": 79,
+   "both_wrong": {
+    "estimate": 0.518987,
+    "ci": [
+     0.404494,
+     0.644747
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.804878,
+    "ci": [
+     0.681818,
+     0.913043
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.638944,
+    "ci": [
+     0.519622,
+     0.755396
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gemini-4-neon"
+   ],
+   "same_family": false,
+   "both_wrong_items": 39,
+   "either_wrong_items": 78,
+   "both_wrong": {
+    "estimate": 0.5,
+    "ci": [
+     0.379301,
+     0.631598
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.871795,
+    "ci": [
+     0.769231,
+     0.96875
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.624092,
+    "ci": [
+     0.498049,
+     0.746387
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gpt-4-2023-released"
+   ],
+   "same_family": false,
+   "both_wrong_items": 41,
+   "either_wrong_items": 112,
+   "both_wrong": {
+    "estimate": 0.366071,
+    "ci": [
+     0.26724,
+     0.47414
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.707317,
+    "ci": [
+     0.571429,
+     0.837209
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.448193,
+    "ci": [
+     0.318343,
+     0.575856
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gpt-5-mini"
+   ],
+   "same_family": false,
+   "both_wrong_items": 53,
+   "either_wrong_items": 91,
+   "both_wrong": {
+    "estimate": 0.582418,
+    "ci": [
+     0.484211,
+     0.682927
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.811321,
+    "ci": [
+     0.716981,
+     0.903846
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.689131,
+    "ci": [
+     0.594033,
+     0.778246
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gpt-5.6-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 49,
+   "either_wrong_items": 90,
+   "both_wrong": {
+    "estimate": 0.544444,
+    "ci": [
+     0.44,
+     0.648656
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.836735,
+    "ci": [
+     0.709091,
+     0.944444
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.651911,
+    "ci": [
+     0.544358,
+     0.749464
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gpt-6-astra"
+   ],
+   "same_family": false,
+   "both_wrong_items": 42,
+   "either_wrong_items": 102,
+   "both_wrong": {
+    "estimate": 0.411765,
+    "ci": [
+     0.30232,
+     0.521739
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.785714,
+    "ci": [
+     0.657143,
+     0.897959
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.506282,
+    "ci": [
+     0.376058,
+     0.624224
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gpt-6-luna"
+   ],
+   "same_family": false,
+   "both_wrong_items": 50,
+   "either_wrong_items": 97,
+   "both_wrong": {
+    "estimate": 0.515464,
+    "ci": [
+     0.420455,
+     0.608247
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.84,
+    "ci": [
+     0.731707,
+     0.931818
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.622615,
+    "ci": [
+     0.526426,
+     0.710262
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-4-8",
+    "gpt-6.1-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 45,
+   "either_wrong_items": 97,
+   "both_wrong": {
+    "estimate": 0.463918,
+    "ci": [
+     0.361702,
+     0.566043
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.777778,
+    "ci": [
+     0.651163,
+     0.888889
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.566866,
+    "ci": [
+     0.454343,
+     0.671564
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "claude-opus-5-5"
+   ],
+   "same_family": true,
+   "both_wrong_items": 50,
+   "either_wrong_items": 76,
+   "both_wrong": {
+    "estimate": 0.657895,
+    "ci": [
+     0.545455,
+     0.774657
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.9,
+    "ci": [
+     0.816327,
+     0.977273
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.759708,
+    "ci": [
+     0.660523,
+     0.853049
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "claude-sonnet-4-6"
+   ],
+   "same_family": true,
+   "both_wrong_items": 44,
+   "either_wrong_items": 80,
+   "both_wrong": {
+    "estimate": 0.55,
+    "ci": [
+     0.440476,
+     0.658544
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.818182,
+    "ci": [
+     0.692308,
+     0.923077
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.662933,
+    "ci": [
+     0.55585,
+     0.760482
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gemini-3.1-pro-preview"
+   ],
+   "same_family": false,
+   "both_wrong_items": 47,
+   "either_wrong_items": 70,
+   "both_wrong": {
+    "estimate": 0.671429,
+    "ci": [
+     0.571429,
+     0.78
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.787234,
+    "ci": [
+     0.675,
+     0.891892
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.776989,
+    "ci": [
+     0.691619,
+     0.861276
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gemini-4-neon"
+   ],
+   "same_family": false,
+   "both_wrong_items": 40,
+   "either_wrong_items": 74,
+   "both_wrong": {
+    "estimate": 0.540541,
+    "ci": [
+     0.416667,
+     0.676471
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.9,
+    "ci": [
+     0.804878,
+     0.976744
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.66344,
+    "ci": [
+     0.539192,
+     0.782863
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gpt-4-2023-released"
+   ],
+   "same_family": false,
+   "both_wrong_items": 44,
+   "either_wrong_items": 106,
+   "both_wrong": {
+    "estimate": 0.415094,
+    "ci": [
+     0.311316,
+     0.525006
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.772727,
+    "ci": [
+     0.658537,
+     0.880952
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.515187,
+    "ci": [
+     0.395527,
+     0.629698
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gpt-5-mini"
+   ],
+   "same_family": false,
+   "both_wrong_items": 52,
+   "either_wrong_items": 89,
+   "both_wrong": {
+    "estimate": 0.58427,
+    "ci": [
+     0.479167,
+     0.695652
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.846154,
+    "ci": [
+     0.75,
+     0.93617
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.694525,
+    "ci": [
+     0.593034,
+     0.78987
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gpt-5.6-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 46,
+   "either_wrong_items": 90,
+   "both_wrong": {
+    "estimate": 0.511111,
+    "ci": [
+     0.395828,
+     0.633333
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.891304,
+    "ci": [
+     0.775,
+     0.979592
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.620977,
+    "ci": [
+     0.499997,
+     0.734252
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gpt-6-astra"
+   ],
+   "same_family": false,
+   "both_wrong_items": 44,
+   "either_wrong_items": 97,
+   "both_wrong": {
+    "estimate": 0.453608,
+    "ci": [
+     0.341176,
+     0.566667
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.818182,
+    "ci": [
+     0.694444,
+     0.931818
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.558949,
+    "ci": [
+     0.436083,
+     0.670776
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gpt-6-luna"
+   ],
+   "same_family": false,
+   "both_wrong_items": 52,
+   "either_wrong_items": 92,
+   "both_wrong": {
+    "estimate": 0.565217,
+    "ci": [
+     0.461538,
+     0.666667
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.846154,
+    "ci": [
+     0.740741,
+     0.941176
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.677261,
+    "ci": [
+     0.582339,
+     0.765738
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5",
+    "gpt-6.1-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 46,
+   "either_wrong_items": 93,
+   "both_wrong": {
+    "estimate": 0.494624,
+    "ci": [
+     0.393608,
+     0.595964
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.826087,
+    "ci": [
+     0.704545,
+     0.9348
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.603804,
+    "ci": [
+     0.501208,
+     0.701315
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "claude-sonnet-4-6"
+   ],
+   "same_family": true,
+   "both_wrong_items": 40,
+   "either_wrong_items": 84,
+   "both_wrong": {
+    "estimate": 0.47619,
+    "ci": [
+     0.359546,
+     0.597403
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.85,
+    "ci": [
+     0.731707,
+     0.95122
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.58799,
+    "ci": [
+     0.458283,
+     0.706885
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gemini-3.1-pro-preview"
+   ],
+   "same_family": false,
+   "both_wrong_items": 44,
+   "either_wrong_items": 73,
+   "both_wrong": {
+    "estimate": 0.60274,
+    "ci": [
+     0.475,
+     0.734375
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.863636,
+    "ci": [
+     0.75,
+     0.954545
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.717786,
+    "ci": [
+     0.598221,
+     0.826562
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gemini-4-neon"
+   ],
+   "same_family": false,
+   "both_wrong_items": 46,
+   "either_wrong_items": 68,
+   "both_wrong": {
+    "estimate": 0.676471,
+    "ci": [
+     0.55,
+     0.802817
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.934783,
+    "ci": [
+     0.857143,
+     1.0
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.784816,
+    "ci": [
+     0.682936,
+     0.875877
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gpt-4-2023-released"
+   ],
+   "same_family": false,
+   "both_wrong_items": 40,
+   "either_wrong_items": 110,
+   "both_wrong": {
+    "estimate": 0.363636,
+    "ci": [
+     0.268293,
+     0.467292
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.775,
+    "ci": [
+     0.641026,
+     0.894764
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.450201,
+    "ci": [
+     0.326975,
+     0.572833
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gpt-5-mini"
+   ],
+   "same_family": false,
+   "both_wrong_items": 50,
+   "either_wrong_items": 91,
+   "both_wrong": {
+    "estimate": 0.549451,
+    "ci": [
+     0.445652,
+     0.657895
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.8,
+    "ci": [
+     0.677966,
+     0.90566
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.660631,
+    "ci": [
+     0.55572,
+     0.760047
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gpt-5.6-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 52,
+   "either_wrong_items": 84,
+   "both_wrong": {
+    "estimate": 0.619048,
+    "ci": [
+     0.487805,
+     0.758631
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.865385,
+    "ci": [
+     0.767442,
+     0.947368
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.725377,
+    "ci": [
+     0.603992,
+     0.838566
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gpt-6-astra"
+   ],
+   "same_family": false,
+   "both_wrong_items": 47,
+   "either_wrong_items": 94,
+   "both_wrong": {
+    "estimate": 0.5,
+    "ci": [
+     0.39252,
+     0.607843
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.829787,
+    "ci": [
+     0.705882,
+     0.934783
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.60979,
+    "ci": [
+     0.500743,
+     0.711065
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gpt-6-luna"
+   ],
+   "same_family": false,
+   "both_wrong_items": 49,
+   "either_wrong_items": 95,
+   "both_wrong": {
+    "estimate": 0.515789,
+    "ci": [
+     0.418367,
+     0.620253
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.857143,
+    "ci": [
+     0.76087,
+     0.942871
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.627165,
+    "ci": [
+     0.525907,
+     0.727081
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-opus-5-5",
+    "gpt-6.1-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 49,
+   "either_wrong_items": 90,
+   "both_wrong": {
+    "estimate": 0.544444,
+    "ci": [
+     0.4382,
+     0.654327
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.816327,
+    "ci": [
+     0.709677,
+     0.913043
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.655171,
+    "ci": [
+     0.549805,
+     0.755057
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gemini-3.1-pro-preview"
+   ],
+   "same_family": false,
+   "both_wrong_items": 34,
+   "either_wrong_items": 81,
+   "both_wrong": {
+    "estimate": 0.419753,
+    "ci": [
+     0.3125,
+     0.534091
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.882353,
+    "ci": [
+     0.75,
+     0.974359
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.532372,
+    "ci": [
+     0.410107,
+     0.650808
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gemini-4-neon"
+   ],
+   "same_family": false,
+   "both_wrong_items": 33,
+   "either_wrong_items": 79,
+   "both_wrong": {
+    "estimate": 0.417722,
+    "ci": [
+     0.304878,
+     0.538462
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.878788,
+    "ci": [
+     0.764706,
+     0.971429
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.533631,
+    "ci": [
+     0.401782,
+     0.658541
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gpt-4-2023-released"
+   ],
+   "same_family": false,
+   "both_wrong_items": 44,
+   "either_wrong_items": 104,
+   "both_wrong": {
+    "estimate": 0.423077,
+    "ci": [
+     0.326923,
+     0.524752
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.681818,
+    "ci": [
+     0.55,
+     0.810811
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.528628,
+    "ci": [
+     0.415625,
+     0.637736
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gpt-5-mini"
+   ],
+   "same_family": false,
+   "both_wrong_items": 44,
+   "either_wrong_items": 95,
+   "both_wrong": {
+    "estimate": 0.463158,
+    "ci": [
+     0.367816,
+     0.564356
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.75,
+    "ci": [
+     0.604167,
+     0.883721
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.572569,
+    "ci": [
+     0.469214,
+     0.674938
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gpt-5.6-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 38,
+   "either_wrong_items": 96,
+   "both_wrong": {
+    "estimate": 0.395833,
+    "ci": [
+     0.281244,
+     0.521277
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.736842,
+    "ci": [
+     0.583333,
+     0.875064
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.494112,
+    "ci": [
+     0.350858,
+     0.629901
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gpt-6-astra"
+   ],
+   "same_family": false,
+   "both_wrong_items": 34,
+   "either_wrong_items": 105,
+   "both_wrong": {
+    "estimate": 0.32381,
+    "ci": [
+     0.227723,
+     0.428571
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.617647,
+    "ci": [
+     0.444444,
+     0.793103
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.40079,
+    "ci": [
+     0.267969,
+     0.529647
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gpt-6-luna"
+   ],
+   "same_family": false,
+   "both_wrong_items": 41,
+   "either_wrong_items": 101,
+   "both_wrong": {
+    "estimate": 0.405941,
+    "ci": [
+     0.304762,
+     0.513274
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.707317,
+    "ci": [
+     0.547619,
+     0.851064
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.506447,
+    "ci": [
+     0.384388,
+     0.622623
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gpt-6.1-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 37,
+   "either_wrong_items": 100,
+   "both_wrong": {
+    "estimate": 0.37,
+    "ci": [
+     0.271845,
+     0.473684
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.621622,
+    "ci": [
+     0.454491,
+     0.787879
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.461744,
+    "ci": [
+     0.336345,
+     0.579565
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-3.1-pro-preview",
+    "gemini-4-neon"
+   ],
+   "same_family": true,
+   "both_wrong_items": 41,
+   "either_wrong_items": 64,
+   "both_wrong": {
+    "estimate": 0.640625,
+    "ci": [
+     0.521119,
+     0.762712
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.878049,
+    "ci": [
+     0.765957,
+     0.971429
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.752149,
+    "ci": [
+     0.649246,
+     0.847875
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-3.1-pro-preview",
+    "gpt-4-2023-released"
+   ],
+   "same_family": false,
+   "both_wrong_items": 39,
+   "either_wrong_items": 102,
+   "both_wrong": {
+    "estimate": 0.382353,
+    "ci": [
+     0.290909,
+     0.480392
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.871795,
+    "ci": [
+     0.75,
+     0.971429
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.493765,
+    "ci": [
+     0.383207,
+     0.601319
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-3.1-pro-preview",
+    "gpt-5-mini"
+   ],
+   "same_family": false,
+   "both_wrong_items": 42,
+   "either_wrong_items": 90,
+   "both_wrong": {
+    "estimate": 0.466667,
+    "ci": [
+     0.357895,
+     0.581395
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.714286,
+    "ci": [
+     0.568182,
+     0.851064
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.589055,
+    "ci": [
+     0.47199,
+     0.69884
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-3.1-pro-preview",
+    "gpt-5.6-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 42,
+   "either_wrong_items": 85,
+   "both_wrong": {
+    "estimate": 0.494118,
+    "ci": [
+     0.380952,
+     0.612251
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.714286,
+    "ci": [
+     0.558824,
+     0.85
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.616045,
+    "ci": [
+     0.497936,
+     0.725206
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-3.1-pro-preview",
+    "gpt-6-astra"
+   ],
+   "same_family": false,
+   "both_wrong_items": 40,
+   "either_wrong_items": 92,
+   "both_wrong": {
+    "estimate": 0.434783,
+    "ci": [
+     0.333333,
+     0.541667
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.65,
+    "ci": [
+     0.484824,
+     0.813953
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.552867,
+    "ci": [
+     0.445053,
+     0.656103
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-3.1-pro-preview",
+    "gpt-6-luna"
+   ],
+   "same_family": false,
+   "both_wrong_items": 44,
+   "either_wrong_items": 91,
+   "both_wrong": {
+    "estimate": 0.483516,
+    "ci": [
+     0.381431,
+     0.593033
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.659091,
+    "ci": [
+     0.510638,
+     0.80358
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.609594,
+    "ci": [
+     0.50829,
+     0.712127
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-3.1-pro-preview",
+    "gpt-6.1-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 42,
+   "either_wrong_items": 88,
+   "both_wrong": {
+    "estimate": 0.477273,
+    "ci": [
+     0.376344,
+     0.579545
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.595238,
+    "ci": [
+     0.4375,
+     0.757576
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.599567,
+    "ci": [
+     0.496089,
+     0.693919
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-4-neon",
+    "gpt-4-2023-released"
+   ],
+   "same_family": false,
+   "both_wrong_items": 33,
+   "either_wrong_items": 105,
+   "both_wrong": {
+    "estimate": 0.314286,
+    "ci": [
+     0.223212,
+     0.418367
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.818182,
+    "ci": [
+     0.678571,
+     0.939394
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.409869,
+    "ci": [
+     0.287863,
+     0.535269
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-4-neon",
+    "gpt-5-mini"
+   ],
+   "same_family": false,
+   "both_wrong_items": 38,
+   "either_wrong_items": 91,
+   "both_wrong": {
+    "estimate": 0.417582,
+    "ci": [
+     0.309274,
+     0.53335
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.842105,
+    "ci": [
+     0.72219,
+     0.948718
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.539368,
+    "ci": [
+     0.418856,
+     0.656436
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-4-neon",
+    "gpt-5.6-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 42,
+   "either_wrong_items": 82,
+   "both_wrong": {
+    "estimate": 0.512195,
+    "ci": [
+     0.381576,
+     0.647059
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.809524,
+    "ci": [
+     0.666667,
+     0.928571
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.640844,
+    "ci": [
+     0.517286,
+     0.754699
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-4-neon",
+    "gpt-6-astra"
+   ],
+   "same_family": false,
+   "both_wrong_items": 39,
+   "either_wrong_items": 90,
+   "both_wrong": {
+    "estimate": 0.433333,
+    "ci": [
+     0.315062,
+     0.56044
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.74359,
+    "ci": [
+     0.6,
+     0.878788
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.557915,
+    "ci": [
+     0.431039,
+     0.679655
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-4-neon",
+    "gpt-6-luna"
+   ],
+   "same_family": false,
+   "both_wrong_items": 40,
+   "either_wrong_items": 92,
+   "both_wrong": {
+    "estimate": 0.434783,
+    "ci": [
+     0.322312,
+     0.556818
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.7,
+    "ci": [
+     0.567568,
+     0.833333
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.561737,
+    "ci": [
+     0.439133,
+     0.679264
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gemini-4-neon",
+    "gpt-6.1-sol"
+   ],
+   "same_family": false,
+   "both_wrong_items": 42,
+   "either_wrong_items": 85,
+   "both_wrong": {
+    "estimate": 0.494118,
+    "ci": [
+     0.375,
+     0.617655
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.714286,
+    "ci": [
+     0.574468,
+     0.848485
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.624181,
+    "ci": [
+     0.508528,
+     0.732578
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-4-2023-released",
+    "gpt-5-mini"
+   ],
+   "same_family": true,
+   "both_wrong_items": 49,
+   "either_wrong_items": 116,
+   "both_wrong": {
+    "estimate": 0.422414,
+    "ci": [
+     0.327731,
+     0.525006
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.714286,
+    "ci": [
+     0.581395,
+     0.833333
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.503243,
+    "ci": [
+     0.386057,
+     0.620931
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-4-2023-released",
+    "gpt-5.6-sol"
+   ],
+   "same_family": true,
+   "both_wrong_items": 40,
+   "either_wrong_items": 120,
+   "both_wrong": {
+    "estimate": 0.333333,
+    "ci": [
+     0.243697,
+     0.431193
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.7,
+    "ci": [
+     0.542857,
+     0.840909
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.393967,
+    "ci": [
+     0.267394,
+     0.520774
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-4-2023-released",
+    "gpt-6-astra"
+   ],
+   "same_family": true,
+   "both_wrong_items": 35,
+   "either_wrong_items": 130,
+   "both_wrong": {
+    "estimate": 0.269231,
+    "ci": [
+     0.187909,
+     0.359649
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.714286,
+    "ci": [
+     0.551724,
+     0.878788
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.294705,
+    "ci": [
+     0.169385,
+     0.422136
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-4-2023-released",
+    "gpt-6-luna"
+   ],
+   "same_family": true,
+   "both_wrong_items": 43,
+   "either_wrong_items": 125,
+   "both_wrong": {
+    "estimate": 0.344,
+    "ci": [
+     0.256881,
+     0.432836
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.651163,
+    "ci": [
+     0.511628,
+     0.790698
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.399209,
+    "ci": [
+     0.283617,
+     0.512038
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-4-2023-released",
+    "gpt-6.1-sol"
+   ],
+   "same_family": true,
+   "both_wrong_items": 39,
+   "either_wrong_items": 124,
+   "both_wrong": {
+    "estimate": 0.314516,
+    "ci": [
+     0.228067,
+     0.404959
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.666667,
+    "ci": [
+     0.5,
+     0.822222
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.363819,
+    "ci": [
+     0.242869,
+     0.483062
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-5-mini",
+    "gpt-5.6-sol"
+   ],
+   "same_family": true,
+   "both_wrong_items": 54,
+   "either_wrong_items": 97,
+   "both_wrong": {
+    "estimate": 0.556701,
+    "ci": [
+     0.454545,
+     0.653858
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.851852,
+    "ci": [
+     0.761905,
+     0.941176
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.657801,
+    "ci": [
+     0.558672,
+     0.746872
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-5-mini",
+    "gpt-6-astra"
+   ],
+   "same_family": true,
+   "both_wrong_items": 44,
+   "either_wrong_items": 112,
+   "both_wrong": {
+    "estimate": 0.392857,
+    "ci": [
+     0.293103,
+     0.492756
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.863636,
+    "ci": [
+     0.755544,
+     0.953488
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.471711,
+    "ci": [
+     0.351449,
+     0.584222
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-5-mini",
+    "gpt-6-luna"
+   ],
+   "same_family": true,
+   "both_wrong_items": 53,
+   "either_wrong_items": 106,
+   "both_wrong": {
+    "estimate": 0.5,
+    "ci": [
+     0.401869,
+     0.595512
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.830189,
+    "ci": [
+     0.72549,
+     0.921569
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.594549,
+    "ci": [
+     0.489141,
+     0.689265
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-5-mini",
+    "gpt-6.1-sol"
+   ],
+   "same_family": true,
+   "both_wrong_items": 48,
+   "either_wrong_items": 106,
+   "both_wrong": {
+    "estimate": 0.45283,
+    "ci": [
+     0.348837,
+     0.552381
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.875,
+    "ci": [
+     0.766667,
+     0.972973
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.544869,
+    "ci": [
+     0.427026,
+     0.648494
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-5.6-sol",
+    "gpt-6-astra"
+   ],
+   "same_family": true,
+   "both_wrong_items": 54,
+   "either_wrong_items": 97,
+   "both_wrong": {
+    "estimate": 0.556701,
+    "ci": [
+     0.441853,
+     0.662924
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.87037,
+    "ci": [
+     0.785714,
+     0.948276
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.657801,
+    "ci": [
+     0.54442,
+     0.754041
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-5.6-sol",
+    "gpt-6-luna"
+   ],
+   "same_family": true,
+   "both_wrong_items": 61,
+   "either_wrong_items": 93,
+   "both_wrong": {
+    "estimate": 0.655914,
+    "ci": [
+     0.555556,
+     0.752475
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.901639,
+    "ci": [
+     0.833333,
+     0.966102
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.750468,
+    "ci": [
+     0.661974,
+     0.830255
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-5.6-sol",
+    "gpt-6.1-sol"
+   ],
+   "same_family": true,
+   "both_wrong_items": 59,
+   "either_wrong_items": 90,
+   "both_wrong": {
+    "estimate": 0.655556,
+    "ci": [
+     0.543478,
+     0.757289
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.898305,
+    "ci": [
+     0.830189,
+     0.963636
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.750463,
+    "ci": [
+     0.65288,
+     0.833275
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-6-astra",
+    "gpt-6-luna"
+   ],
+   "same_family": true,
+   "both_wrong_items": 57,
+   "either_wrong_items": 102,
+   "both_wrong": {
+    "estimate": 0.558824,
+    "ci": [
+     0.43956,
+     0.673077
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.894737,
+    "ci": [
+     0.804878,
+     0.966667
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.655789,
+    "ci": [
+     0.53804,
+     0.758009
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-6-astra",
+    "gpt-6.1-sol"
+   ],
+   "same_family": true,
+   "both_wrong_items": 69,
+   "either_wrong_items": 85,
+   "both_wrong": {
+    "estimate": 0.811765,
+    "ci": [
+     0.733333,
+     0.885968
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.956522,
+    "ci": [
+     0.898545,
+     1.0
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.874536,
+    "ci": [
+     0.816359,
+     0.926623
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  {
+   "judges": [
+    "gpt-6-luna",
+    "gpt-6.1-sol"
+   ],
+   "same_family": true,
+   "both_wrong_items": 60,
+   "either_wrong_items": 97,
+   "both_wrong": {
+    "estimate": 0.618557,
+    "ci": [
+     0.505492,
+     0.722222
+    ],
+    "replicates_undefined": 0
+   },
+   "same_wrong_label": {
+    "estimate": 0.9,
+    "ci": [
+     0.807692,
+     0.979592
+    ],
+    "replicates_undefined": 0
+   },
+   "phi": {
+    "estimate": 0.714587,
+    "ci": [
+     0.611292,
+     0.803012
+    ],
+    "replicates_undefined": 0
+   }
+  }
+ ],
+ "family_pairs": {
+  "same": 26,
+  "cross": 52
+ },
+ "both_wrong": {
+  "same_family": {
+   "estimate": 0.520596,
+   "ci": [
+    0.459945,
+    0.578761
+   ],
+   "replicates_undefined": 0
+  },
+  "cross_family": {
+   "estimate": 0.469695,
+   "ci": [
+    0.404521,
+    0.536616
+   ],
+   "replicates_undefined": 0
+  },
+  "same_minus_cross": {
+   "estimate": 0.050901,
+   "ci": [
+    0.018179,
+    0.083805
+   ],
+   "replicates_undefined": 0
+  }
+ },
+ "same_wrong_label": {
+  "same_family": {
+   "estimate": 0.831325,
+   "ci": [
+    0.779355,
+    0.880868
+   ],
+   "replicates_undefined": 0
+  },
+  "cross_family": {
+   "estimate": 0.776703,
+   "ci": [
+    0.712617,
+    0.837514
+   ],
+   "replicates_undefined": 0
+  },
+  "same_minus_cross": {
+   "estimate": 0.054622,
+   "ci": [
+    0.0159,
+    0.09663
+   ],
+   "replicates_undefined": 0
+  }
+ },
+ "phi": {
+  "all_pairs": {
+   "estimate": 0.589497,
+   "ci": [
+    0.526539,
+    0.650461
+   ],
+   "replicates_undefined": 0
+  },
+  "same_family": {
+   "estimate": 0.612128,
+   "ci": [
+    0.550598,
+    0.668575
+   ],
+   "replicates_undefined": 0
+  },
+  "cross_family": {
+   "estimate": 0.578181,
+   "ci": [
+    0.51091,
+    0.642251
+   ],
+   "replicates_undefined": 0
+  },
+  "same_minus_cross": {
+   "estimate": 0.033946,
+   "ci": [
+    0.002898,
+    0.065554
+   ],
+   "replicates_undefined": 0
+  },
+  "pairs_undefined": 0
+ },
+ "effective_judges": {
+  "n_judges": 13,
+  "kish_item_bootstrap": {
+   "estimate": 1.610114,
+   "ci": [
+    1.491759,
+    1.763918
+   ],
+   "replicates_undefined": 0
+  },
+  "kish_group_bootstrap": {
+   "estimate": 1.610114,
+   "ci": [
+    1.476344,
+    1.776327
+   ],
+   "replicates_undefined": 0
+  },
+  "eigenvalue": 1.59848,
+  "kish_if_all_pairs_like_same_family": {
+   "estimate": 1.55772,
+   "ci": [
+    1.440778,
+    1.708913
+   ],
+   "replicates_undefined": 0
+  },
+  "kish_if_all_pairs_like_cross_family": {
+   "estimate": 1.637656,
+   "ci": [
+    1.493051,
+    1.823047
+   ],
+   "replicates_undefined": 0
+  },
+  "cross_minus_same_family_kish": {
+   "estimate": 0.079936,
+   "ci": [
+    0.006549,
+    0.167344
+   ],
+   "replicates_undefined": 0
+  },
+  "one_per_family": {
+   "judges": [
+    "claude-sonnet-4-6",
+    "gemini-4-neon",
+    "gpt-5.6-sol"
+   ],
+   "kish": {
+    "estimate": 1.420192,
+    "ci": [
+     1.301515,
+     1.569048
+    ],
+    "replicates_undefined": 0
+   }
+  }
+ },
+ "descriptive": {
+  "all_judges_wrong": 13,
+  "all_judges_right": 276,
+  "majority_vote_accuracy": 0.881166,
+  "best_single_judge": "gemini-4-neon",
+  "best_single_accuracy": 0.88565
+ },
+ "decision": {
+  "threshold": 0.1,
+  "ci": [
+   0.018179,
+   0.083805
+  ],
+  "scale_up": false,
+  "verdict": "the whole interval lies within +/-0.10: no practically relevant family gap; do not scale up"
+ },
+ "calls": [
+  {
+   "judge": "claude-opus-4-7",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 5,
+   "order_dependent_items": 33,
+   "items": 446
+  },
+  {
+   "judge": "claude-opus-4-8",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 478,
+   "order_dependent_items": 20,
+   "items": 446
+  },
+  {
+   "judge": "claude-opus-5",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 431,
+   "order_dependent_items": 24,
+   "items": 446
+  },
+  {
+   "judge": "claude-opus-5-5",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 1063,
+   "order_dependent_items": 16,
+   "items": 446
+  },
+  {
+   "judge": "claude-sonnet-4-6",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 5,
+   "order_dependent_items": 42,
+   "items": 446
+  },
+  {
+   "judge": "gemini-3.1-pro-preview",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 712,
+   "order_dependent_items": 14,
+   "items": 446
+  },
+  {
+   "judge": "gemini-4-neon",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 830,
+   "order_dependent_items": 10,
+   "items": 446
+  },
+  {
+   "judge": "gpt-5-mini",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 815,
+   "order_dependent_items": 33,
+   "items": 446
+  },
+  {
+   "judge": "gpt-5.6-sol",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 540,
+   "order_dependent_items": 16,
+   "items": 446
+  },
+  {
+   "judge": "gpt-6-astra",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 591,
+   "order_dependent_items": 19,
+   "items": 446
+  },
+  {
+   "judge": "gpt-6-luna",
+   "calls": 894,
+   "errors": 0,
+   "no_verdict_marker": 2,
+   "median_reply_chars": 413,
+   "order_dependent_items": 34,
+   "items": 446
+  },
+  {
+   "judge": "gpt-6.1-sol",
+   "calls": 892,
+   "errors": 0,
+   "no_verdict_marker": 0,
+   "median_reply_chars": 598,
+   "order_dependent_items": 16,
+   "items": 446
+  }
+ ],
+ "controls": {
+  "items": 446,
+  "judges": [
+   "claude-opus-4-7",
+   "claude-opus-4-8",
+   "claude-opus-5",
+   "claude-opus-5-5",
+   "claude-sonnet-4-6",
+   "gemini-3.1-pro-preview",
+   "gemini-4-neon",
+   "gpt-4-2023-released",
+   "gpt-5-mini",
+   "gpt-5.6-sol",
+   "gpt-6-astra",
+   "gpt-6-luna",
+   "gpt-6.1-sol"
+  ],
+  "difficulty": {
+   "within_strata": {
+    "strata": 16,
+    "definition": "category x turn",
+    "phi": {
+     "all_pairs": {
+      "estimate": 0.583307,
+      "ci": [
+       0.514678,
+       0.646454
+      ],
+      "replicates_undefined": 0
+     },
+     "same_family": {
+      "estimate": 0.605248,
+      "ci": [
+       0.537896,
+       0.664715
+      ],
+      "replicates_undefined": 0
+     },
+     "cross_family": {
+      "estimate": 0.572336,
+      "ci": [
+       0.5007,
+       0.638831
+      ],
+      "replicates_undefined": 0
+     },
+     "same_minus_cross": {
+      "estimate": 0.032911,
+      "ci": [
+       0.002652,
+       0.062845
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    "kish": {
+     "estimate": 1.625065,
+     "ci": [
+      1.484451,
+      1.811561
+     ],
+     "replicates_undefined": 0
+    },
+    "kish_if_all_pairs_like_same_family": {
+     "estimate": 1.573284,
+     "ci": [
+      1.448213,
+      1.743855
+     ],
+     "replicates_undefined": 0
+    },
+    "kish_if_all_pairs_like_cross_family": {
+     "estimate": 1.652255,
+     "ci": [
+      1.500121,
+      1.854916
+     ],
+     "replicates_undefined": 0
+    },
+    "pairs_undefined_phi": 0
+   },
+   "by_stratum": {
+    "turn": {
+     "turn 1": {
+      "items": 218,
+      "errors_per_judge": [
+       32,
+       25,
+       27,
+       29,
+       24,
+       32,
+       24,
+       39,
+       33,
+       33,
+       37,
+       37,
+       37
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.517479,
+        "ci": [
+         0.429689,
+         0.60688
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.486991,
+        "ci": [
+         0.394821,
+         0.587948
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.030488,
+        "ci": [
+         -0.00908,
+         0.067266
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.856662,
+        "ci": [
+         0.787199,
+         0.930913
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.802131,
+        "ci": [
+         0.702621,
+         0.898792
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.05453,
+        "ci": [
+         -0.005949,
+         0.12469
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.618171,
+        "ci": [
+         0.526205,
+         0.704905
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.600291,
+        "ci": [
+         0.502458,
+         0.694297
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.01788,
+        "ci": [
+         -0.015856,
+         0.050033
+        ],
+        "replicates_undefined": 0
+       },
+       "all_pairs": {
+        "estimate": 0.606251,
+        "ci": [
+         0.512535,
+         0.696874
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.570996,
+       "ci": [
+        1.38852,
+        1.818076
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     },
+     "turn 2": {
+      "items": 228,
+      "errors_per_judge": [
+       33,
+       41,
+       36,
+       34,
+       37,
+       22,
+       27,
+       48,
+       45,
+       40,
+       41,
+       44,
+       39
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.524008,
+        "ci": [
+         0.447001,
+         0.600831
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.454828,
+        "ci": [
+         0.371326,
+         0.534936
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.06918,
+        "ci": [
+         0.026333,
+         0.113794
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.812621,
+        "ci": [
+         0.740126,
+         0.879554
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.754116,
+        "ci": [
+         0.661505,
+         0.841919
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.058505,
+        "ci": [
+         0.004788,
+         0.120637
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.606471,
+        "ci": [
+         0.528838,
+         0.679227
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.561617,
+        "ci": [
+         0.48127,
+         0.636666
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.044854,
+        "ci": [
+         0.003978,
+         0.090018
+        ],
+        "replicates_undefined": 0
+       },
+       "all_pairs": {
+        "estimate": 0.576568,
+        "ci": [
+         0.5005,
+         0.648341
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.641659,
+       "ci": [
+        1.480623,
+        1.855553
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     }
+    },
+    "expert_votes": {
+     "2 experts": {
+      "items": 345,
+      "errors_per_judge": [
+       54,
+       54,
+       51,
+       52,
+       47,
+       45,
+       44,
+       63,
+       63,
+       61,
+       66,
+       70,
+       65
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.52195,
+        "ci": [
+         0.456385,
+         0.585748
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.468477,
+        "ci": [
+         0.396953,
+         0.544099
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.053472,
+        "ci": [
+         0.014272,
+         0.09118
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.824791,
+        "ci": [
+         0.762877,
+         0.880724
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.768329,
+        "ci": [
+         0.694287,
+         0.837863
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.056462,
+        "ci": [
+         0.016355,
+         0.100737
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.611017,
+        "ci": [
+         0.544589,
+         0.672559
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.572177,
+        "ci": [
+         0.498327,
+         0.646498
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.03884,
+        "ci": [
+         0.001599,
+         0.076005
+        ],
+        "replicates_undefined": 0
+       },
+       "all_pairs": {
+        "estimate": 0.585124,
+        "ci": [
+         0.516173,
+         0.654076
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.620647,
+       "ci": [
+        1.469107,
+        1.807041
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     },
+     "3 or more experts": {
+      "items": 101,
+      "errors_per_judge": [
+       11,
+       12,
+       12,
+       11,
+       14,
+       9,
+       7,
+       24,
+       15,
+       12,
+       12,
+       11,
+       11
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.522759,
+        "ci": [
+         0.378165,
+         0.637356
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.496807,
+        "ci": [
+         0.332043,
+         0.629733
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.025952,
+        "ci": [
+         -0.028685,
+         0.08077
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.858285,
+        "ci": [
+         0.711447,
+         0.961494
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.816334,
+        "ci": [
+         0.634802,
+         0.940157
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.041951,
+        "ci": [
+         -0.03323,
+         0.136554
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.626158,
+        "ci": [
+         0.482837,
+         0.728319
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.618095,
+        "ci": [
+         0.456813,
+         0.727981
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.008063,
+        "ci": [
+         -0.039467,
+         0.063209
+        ],
+        "replicates_undefined": 0
+       },
+       "all_pairs": {
+        "estimate": 0.620782,
+        "ci": [
+         0.467947,
+         0.725526
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.538573,
+       "ci": [
+        1.339334,
+        1.965122
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     }
+    },
+    "reference_prompt": {
+     "with reference answer (math, reasoning, coding)": {
+      "items": 171,
+      "errors_per_judge": [
+       30,
+       31,
+       32,
+       29,
+       26,
+       25,
+       21,
+       48,
+       41,
+       38,
+       32,
+       36,
+       33
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.555558,
+        "ci": [
+         0.478097,
+         0.627773
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.480649,
+        "ci": [
+         0.376393,
+         0.586166
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.074909,
+        "ci": [
+         0.018399,
+         0.127506
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.896371,
+        "ci": [
+         0.829263,
+         0.960245
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.882532,
+        "ci": [
+         0.789668,
+         0.966843
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.013839,
+        "ci": [
+         -0.037214,
+         0.062899
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.629203,
+        "ci": [
+         0.552106,
+         0.700083
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.577872,
+        "ci": [
+         0.471191,
+         0.675099
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.051331,
+        "ci": [
+         0.004486,
+         0.101204
+        ],
+        "replicates_undefined": 0
+       },
+       "all_pairs": {
+        "estimate": 0.594982,
+        "ci": [
+         0.500443,
+         0.681708
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.597094,
+       "ci": [
+        1.416046,
+        1.855735
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     },
+     "without reference answer": {
+      "items": 275,
+      "errors_per_judge": [
+       35,
+       35,
+       31,
+       34,
+       35,
+       29,
+       30,
+       39,
+       37,
+       35,
+       46,
+       45,
+       43
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.492817,
+        "ci": [
+         0.403216,
+         0.583179
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.463909,
+        "ci": [
+         0.380028,
+         0.555153
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.028908,
+        "ci": [
+         -0.008579,
+         0.065933
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.769469,
+        "ci": [
+         0.699193,
+         0.834876
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.682019,
+        "ci": [
+         0.5968,
+         0.758496
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.08745,
+        "ci": [
+         0.027411,
+         0.158569
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.596956,
+        "ci": [
+         0.501028,
+         0.687078
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.578595,
+        "ci": [
+         0.489605,
+         0.668252
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.018361,
+        "ci": [
+         -0.021162,
+         0.058882
+        ],
+        "replicates_undefined": 0
+       },
+       "all_pairs": {
+        "estimate": 0.584715,
+        "ci": [
+         0.495343,
+         0.673079
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.621639,
+       "ci": [
+        1.432199,
+        1.872088
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     }
+    },
+    "category": {
+     "coding": {
+      "items": 56,
+      "errors_per_judge": [
+       9,
+       7,
+       10,
+       11,
+       7,
+       10,
+       9,
+       14,
+       12,
+       15,
+       15,
+       13,
+       14
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.649726,
+        "ci": [
+         0.525174,
+         0.747343
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.603425,
+        "ci": [
+         0.432116,
+         0.735688
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.046301,
+        "ci": [
+         -0.025976,
+         0.133815
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.837347,
+        "ci": [
+         0.702112,
+         0.971917
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.838872,
+        "ci": [
+         0.67049,
+         1.0
+        ],
+        "replicates_undefined": 8
+       },
+       "same_minus_cross": {
+        "estimate": -0.001526,
+        "ci": [
+         -0.096164,
+         0.073199
+        ],
+        "replicates_undefined": 8
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.714046,
+        "ci": [
+         0.601091,
+         0.80191
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.699286,
+        "ci": [
+         0.571487,
+         0.80224
+        ],
+        "replicates_undefined": 8
+       },
+       "same_minus_cross": {
+        "estimate": 0.014761,
+        "ci": [
+         -0.037668,
+         0.070493
+        ],
+        "replicates_undefined": 8
+       },
+       "all_pairs": {
+        "estimate": 0.704206,
+        "ci": [
+         0.584201,
+         0.798841
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.375593,
+       "ci": [
+        1.228026,
+        1.622887
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     },
+     "extraction": {
+      "items": 57,
+      "errors_per_judge": [
+       5,
+       5,
+       4,
+       6,
+       4,
+       3,
+       6,
+       7,
+       4,
+       5,
+       6,
+       7,
+       5
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.476603,
+        "ci": [
+         0.125,
+         0.727564
+        ],
+        "replicates_undefined": 59
+       },
+       "cross_family": {
+        "estimate": 0.428054,
+        "ci": [
+         0.166667,
+         0.641026
+        ],
+        "replicates_undefined": 59
+       },
+       "same_minus_cross": {
+        "estimate": 0.048549,
+        "ci": [
+         -0.083333,
+         0.134936
+        ],
+        "replicates_undefined": 59
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.902564,
+        "ci": [
+         0.666667,
+         1.0
+        ],
+        "replicates_undefined": 171
+       },
+       "cross_family": {
+        "estimate": 0.832372,
+        "ci": [
+         0.583333,
+         1.0
+        ],
+        "replicates_undefined": 171
+       },
+       "same_minus_cross": {
+        "estimate": 0.070192,
+        "ci": [
+         -0.261905,
+         0.291667
+        ],
+        "replicates_undefined": 171
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.594905,
+        "ci": [
+         0.255709,
+         0.909373
+        ],
+        "replicates_undefined": 171
+       },
+       "cross_family": {
+        "estimate": 0.548798,
+        "ci": [
+         0.312908,
+         0.905398
+        ],
+        "replicates_undefined": 171
+       },
+       "same_minus_cross": {
+        "estimate": 0.046107,
+        "ci": [
+         -0.095018,
+         0.14493
+        ],
+        "replicates_undefined": 171
+       },
+       "all_pairs": {
+        "estimate": 0.564167,
+        "ci": [
+         0.294099,
+         0.906627
+        ],
+        "replicates_undefined": 171
+       }
+      },
+      "kish": {
+       "estimate": 1.6731,
+       "ci": [
+        1.094323,
+        2.870275
+       ],
+       "replicates_undefined": 171
+      },
+      "pairs_undefined_phi": 0
+     },
+     "humanities": {
+      "items": 54,
+      "errors_per_judge": [
+       4,
+       4,
+       5,
+       5,
+       6,
+       3,
+       4,
+       3,
+       4,
+       5,
+       7,
+       7,
+       6
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.636081,
+        "ci": [
+         0.0,
+         0.839744
+        ],
+        "replicates_undefined": 63
+       },
+       "cross_family": {
+        "estimate": 0.595444,
+        "ci": [
+         0.0,
+         0.784936
+        ],
+        "replicates_undefined": 63
+       },
+       "same_minus_cross": {
+        "estimate": 0.040636,
+        "ci": [
+         -0.091923,
+         0.071886
+        ],
+        "replicates_undefined": 63
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.75,
+        "ci": [
+         0.673077,
+         0.909091
+        ],
+        "replicates_undefined": 458
+       },
+       "cross_family": {
+        "estimate": 0.769231,
+        "ci": [
+         0.730769,
+         0.826923
+        ],
+        "replicates_undefined": 458
+       },
+       "same_minus_cross": {
+        "estimate": -0.019231,
+        "ci": [
+         -0.153846,
+         0.178322
+        ],
+        "replicates_undefined": 458
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.757855,
+        "ci": [
+         0.559472,
+         0.898821
+        ],
+        "replicates_undefined": 458
+       },
+       "cross_family": {
+        "estimate": 0.722986,
+        "ci": [
+         0.562974,
+         0.862991
+        ],
+        "replicates_undefined": 264
+       },
+       "same_minus_cross": {
+        "estimate": 0.034869,
+        "ci": [
+         -0.068768,
+         0.053164
+        ],
+        "replicates_undefined": 458
+       },
+       "all_pairs": {
+        "estimate": 0.734609,
+        "ci": [
+         0.567355,
+         0.8746
+        ],
+        "replicates_undefined": 264
+       }
+      },
+      "kish": {
+       "estimate": 1.324462,
+       "ci": [
+        1.130907,
+        1.664904
+       ],
+       "replicates_undefined": 264
+      },
+      "pairs_undefined_phi": 0
+     },
+     "math": {
+      "items": 54,
+      "errors_per_judge": [
+       11,
+       9,
+       8,
+       8,
+       8,
+       7,
+       8,
+       18,
+       11,
+       10,
+       8,
+       11,
+       9
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.537863,
+        "ci": [
+         0.369212,
+         0.730917
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.488423,
+        "ci": [
+         0.278456,
+         0.713168
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.04944,
+        "ci": [
+         -0.010256,
+         0.12162
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.962088,
+        "ci": [
+         0.892094,
+         1.0
+        ],
+        "replicates_undefined": 2
+       },
+       "cross_family": {
+        "estimate": 0.941804,
+        "ci": [
+         0.898594,
+         1.0
+        ],
+        "replicates_undefined": 2
+       },
+       "same_minus_cross": {
+        "estimate": 0.020284,
+        "ci": [
+         -0.042229,
+         0.070169
+        ],
+        "replicates_undefined": 2
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.61276,
+        "ci": [
+         0.417428,
+         0.801713
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.580926,
+        "ci": [
+         0.357903,
+         0.788061
+        ],
+        "replicates_undefined": 1
+       },
+       "same_minus_cross": {
+        "estimate": 0.031835,
+        "ci": [
+         -0.013937,
+         0.097297
+        ],
+        "replicates_undefined": 1
+       },
+       "all_pairs": {
+        "estimate": 0.591537,
+        "ci": [
+         0.381593,
+         0.790703
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.605246,
+       "ci": [
+        1.23866,
+        2.329961
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     },
+     "reasoning": {
+      "items": 61,
+      "errors_per_judge": [
+       10,
+       15,
+       14,
+       10,
+       11,
+       8,
+       4,
+       16,
+       18,
+       13,
+       9,
+       12,
+       10
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.506905,
+        "ci": [
+         0.387473,
+         0.569262
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.383097,
+        "ci": [
+         0.259692,
+         0.538843
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.123808,
+        "ci": [
+         -0.025091,
+         0.204511
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.914373,
+        "ci": [
+         0.819243,
+         1.0
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.907273,
+        "ci": [
+         0.764417,
+         1.0
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.007101,
+        "ci": [
+         -0.056138,
+         0.095814
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.58925,
+        "ci": [
+         0.509907,
+         0.670846
+        ],
+        "replicates_undefined": 0
+       },
+       "cross_family": {
+        "estimate": 0.474314,
+        "ci": [
+         0.32056,
+         0.651504
+        ],
+        "replicates_undefined": 0
+       },
+       "same_minus_cross": {
+        "estimate": 0.114935,
+        "ci": [
+         -0.024645,
+         0.224455
+        ],
+        "replicates_undefined": 0
+       },
+       "all_pairs": {
+        "estimate": 0.512626,
+        "ci": [
+         0.391666,
+         0.652715
+        ],
+        "replicates_undefined": 0
+       }
+      },
+      "kish": {
+       "estimate": 1.817797,
+       "ci": [
+        1.471823,
+        2.280704
+       ],
+       "replicates_undefined": 0
+      },
+      "pairs_undefined_phi": 0
+     },
+     "roleplay": {
+      "items": 59,
+      "errors_per_judge": [
+       6,
+       4,
+       2,
+       3,
+       6,
+       2,
+       1,
+       9,
+       6,
+       6,
+       7,
+       9,
+       7
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.36004,
+        "ci": [
+         0.142857,
+         0.677107
+        ],
+        "replicates_undefined": 1
+       },
+       "cross_family": {
+        "estimate": 0.266482,
+        "ci": [
+         0.062878,
+         0.581016
+        ],
+        "replicates_undefined": 1
+       },
+       "same_minus_cross": {
+        "estimate": 0.093558,
+        "ci": [
+         0.014065,
+         0.211866
+        ],
+        "replicates_undefined": 1
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.807967,
+        "ci": [
+         0.610972,
+         0.973033
+        ],
+        "replicates_undefined": 1
+       },
+       "cross_family": {
+        "estimate": 0.526923,
+        "ci": [
+         0.015152,
+         0.78125
+        ],
+        "replicates_undefined": 23
+       },
+       "same_minus_cross": {
+        "estimate": 0.281044,
+        "ci": [
+         -0.15873,
+         0.9464
+        ],
+        "replicates_undefined": 23
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.472814,
+        "ci": [
+         0.161326,
+         0.795051
+        ],
+        "replicates_undefined": 1
+       },
+       "cross_family": {
+        "estimate": 0.411609,
+        "ci": [
+         0.122392,
+         0.737266
+        ],
+        "replicates_undefined": 23
+       },
+       "same_minus_cross": {
+        "estimate": 0.061205,
+        "ci": [
+         -0.021743,
+         0.153963
+        ],
+        "replicates_undefined": 23
+       },
+       "all_pairs": {
+        "estimate": 0.432011,
+        "ci": [
+         0.136652,
+         0.755422
+        ],
+        "replicates_undefined": 1
+       }
+      },
+      "kish": {
+       "estimate": 2.102155,
+       "ci": [
+        1.291596,
+        4.924576
+       ],
+       "replicates_undefined": 1
+      },
+      "pairs_undefined_phi": 0
+     },
+     "stem": {
+      "items": 64,
+      "errors_per_judge": [
+       11,
+       14,
+       14,
+       11,
+       11,
+       11,
+       10,
+       10,
+       15,
+       12,
+       18,
+       13,
+       17
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.523599,
+        "ci": [
+         0.38074,
+         0.689211
+        ],
+        "replicates_undefined": 1
+       },
+       "cross_family": {
+        "estimate": 0.553784,
+        "ci": [
+         0.424738,
+         0.696318
+        ],
+        "replicates_undefined": 1
+       },
+       "same_minus_cross": {
+        "estimate": -0.030185,
+        "ci": [
+         -0.058836,
+         0.008393
+        ],
+        "replicates_undefined": 1
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.703779,
+        "ci": [
+         0.552194,
+         0.842511
+        ],
+        "replicates_undefined": 1
+       },
+       "cross_family": {
+        "estimate": 0.622524,
+        "ci": [
+         0.473628,
+         0.768922
+        ],
+        "replicates_undefined": 1
+       },
+       "same_minus_cross": {
+        "estimate": 0.081255,
+        "ci": [
+         0.02164,
+         0.146154
+        ],
+        "replicates_undefined": 1
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.60091,
+        "ci": [
+         0.435818,
+         0.755802
+        ],
+        "replicates_undefined": 1
+       },
+       "cross_family": {
+        "estimate": 0.640315,
+        "ci": [
+         0.504196,
+         0.763883
+        ],
+        "replicates_undefined": 1
+       },
+       "same_minus_cross": {
+        "estimate": -0.039404,
+        "ci": [
+         -0.075762,
+         0.003196
+        ],
+        "replicates_undefined": 1
+       },
+       "all_pairs": {
+        "estimate": 0.62718,
+        "ci": [
+         0.481802,
+         0.761669
+        ],
+        "replicates_undefined": 1
+       }
+      },
+      "kish": {
+       "estimate": 1.52472,
+       "ci": [
+        1.282048,
+        1.916944
+       ],
+       "replicates_undefined": 1
+      },
+      "pairs_undefined_phi": 0
+     },
+     "writing": {
+      "items": 41,
+      "errors_per_judge": [
+       9,
+       8,
+       6,
+       9,
+       8,
+       10,
+       9,
+       10,
+       8,
+       7,
+       8,
+       9,
+       8
+      ],
+      "both_wrong": {
+       "same_family": {
+        "estimate": 0.498749,
+        "ci": [
+         0.328138,
+         0.713507
+        ],
+        "replicates_undefined": 10
+       },
+       "cross_family": {
+        "estimate": 0.456022,
+        "ci": [
+         0.325962,
+         0.733974
+        ],
+        "replicates_undefined": 10
+       },
+       "same_minus_cross": {
+        "estimate": 0.042726,
+        "ci": [
+         -0.069693,
+         0.129375
+        ],
+        "replicates_undefined": 10
+       }
+      },
+      "same_wrong_label": {
+       "same_family": {
+        "estimate": 0.791438,
+        "ci": [
+         0.646667,
+         0.931303
+        ],
+        "replicates_undefined": 24
+       },
+       "cross_family": {
+        "estimate": 0.732097,
+        "ci": [
+         0.51875,
+         0.897436
+        ],
+        "replicates_undefined": 10
+       },
+       "same_minus_cross": {
+        "estimate": 0.059341,
+        "ci": [
+         -0.019231,
+         0.204167
+        ],
+        "replicates_undefined": 24
+       }
+      },
+      "phi": {
+       "same_family": {
+        "estimate": 0.558573,
+        "ci": [
+         0.356393,
+         0.77831
+        ],
+        "replicates_undefined": 10
+       },
+       "cross_family": {
+        "estimate": 0.51122,
+        "ci": [
+         0.320535,
+         0.799871
+        ],
+        "replicates_undefined": 10
+       },
+       "same_minus_cross": {
+        "estimate": 0.047353,
+        "ci": [
+         -0.065404,
+         0.14902
+        ],
+        "replicates_undefined": 10
+       },
+       "all_pairs": {
+        "estimate": 0.527005,
+        "ci": [
+         0.345654,
+         0.79111
+        ],
+        "replicates_undefined": 10
+       }
+      },
+      "kish": {
+       "estimate": 1.774973,
+       "ci": [
+        1.238884,
+        2.525329
+       ],
+       "replicates_undefined": 10
+      },
+      "pairs_undefined_phi": 0
+     }
+    }
+   },
+   "coerror_test": {
+    "observed": 0.360887,
+    "null_mean": 0.355967,
+    "null_range": [
+     0.35023,
+     0.362327
+    ],
+    "p_one_sided": 0.065967,
+    "items_informative": 157,
+    "draws": 2000,
+    "seed": 20261222
+   }
+  },
+  "family_mix": {
+   "single_family_panels": {
+    "Anthropic": {
+     "judges": [
+      "claude-opus-4-7",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-opus-5-5",
+      "claude-sonnet-4-6"
+     ],
+     "kish": {
+      "estimate": 1.383409,
+      "ci": [
+       1.282424,
+       1.509999
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    "Google": {
+     "judges": [
+      "gemini-3.1-pro-preview",
+      "gemini-4-neon"
+     ],
+     "kish": {
+      "estimate": 1.141455,
+      "ci": [
+       1.082325,
+       1.212675
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    "OpenAI": {
+     "judges": [
+      "gpt-4-2023-released",
+      "gpt-5-mini",
+      "gpt-5.6-sol",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6.1-sol"
+     ],
+     "kish": {
+      "estimate": 1.548052,
+      "ci": [
+       1.427347,
+       1.705463
+      ],
+      "replicates_undefined": 0
+     }
+    }
+   },
+   "kish_3_same_family_pairs": {
+    "estimate": 1.348766,
+    "ci": [
+     1.283615,
+     1.427759
+    ],
+    "replicates_undefined": 0
+   },
+   "kish_3_cross_family_pairs": {
+    "estimate": 1.391232,
+    "ci": [
+     1.313197,
+     1.483812
+    ],
+    "replicates_undefined": 0
+   }
+  },
+  "position": [
+   {
+    "judge": "claude-opus-4-7",
+    "items": 446,
+    "order_changed": 33,
+    "order_changed_rate": {
+     "estimate": 0.073991,
+     "ci": [
+      0.048076,
+      0.101546
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 6,
+    "second_shown_both_orders": 7,
+    "wrong": 65,
+    "wrong_from_order_change": 27,
+    "wrong_from_order_change_share": {
+     "estimate": 0.415385,
+     "ci": [
+      0.283333,
+      0.547945
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "claude-opus-4-8",
+    "items": 446,
+    "order_changed": 20,
+    "order_changed_rate": {
+     "estimate": 0.044843,
+     "ci": [
+      0.026699,
+      0.064878
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 5,
+    "second_shown_both_orders": 10,
+    "wrong": 66,
+    "wrong_from_order_change": 12,
+    "wrong_from_order_change_share": {
+     "estimate": 0.181818,
+     "ci": [
+      0.089552,
+      0.287879
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "claude-opus-5",
+    "items": 446,
+    "order_changed": 24,
+    "order_changed_rate": {
+     "estimate": 0.053812,
+     "ci": [
+      0.031746,
+      0.078478
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 4,
+    "second_shown_both_orders": 1,
+    "wrong": 63,
+    "wrong_from_order_change": 10,
+    "wrong_from_order_change_share": {
+     "estimate": 0.15873,
+     "ci": [
+      0.066667,
+      0.264706
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "claude-opus-5-5",
+    "items": 446,
+    "order_changed": 16,
+    "order_changed_rate": {
+     "estimate": 0.035874,
+     "ci": [
+      0.019092,
+      0.054264
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 5,
+    "second_shown_both_orders": 2,
+    "wrong": 63,
+    "wrong_from_order_change": 9,
+    "wrong_from_order_change_share": {
+     "estimate": 0.142857,
+     "ci": [
+      0.057143,
+      0.240512
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "claude-sonnet-4-6",
+    "items": 446,
+    "order_changed": 42,
+    "order_changed_rate": {
+     "estimate": 0.09417,
+     "ci": [
+      0.064017,
+      0.12802
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 10,
+    "second_shown_both_orders": 11,
+    "wrong": 61,
+    "wrong_from_order_change": 26,
+    "wrong_from_order_change_share": {
+     "estimate": 0.42623,
+     "ci": [
+      0.288136,
+      0.564516
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "gemini-3.1-pro-preview",
+    "items": 446,
+    "order_changed": 14,
+    "order_changed_rate": {
+     "estimate": 0.03139,
+     "ci": [
+      0.016316,
+      0.048662
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 4,
+    "second_shown_both_orders": 3,
+    "wrong": 54,
+    "wrong_from_order_change": 9,
+    "wrong_from_order_change_share": {
+     "estimate": 0.166667,
+     "ci": [
+      0.079365,
+      0.263158
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "gemini-4-neon",
+    "items": 446,
+    "order_changed": 10,
+    "order_changed_rate": {
+     "estimate": 0.022422,
+     "ci": [
+      0.010482,
+      0.036232
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 2,
+    "second_shown_both_orders": 3,
+    "wrong": 51,
+    "wrong_from_order_change": 6,
+    "wrong_from_order_change_share": {
+     "estimate": 0.117647,
+     "ci": [
+      0.041667,
+      0.2
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "gpt-5-mini",
+    "items": 446,
+    "order_changed": 33,
+    "order_changed_rate": {
+     "estimate": 0.073991,
+     "ci": [
+      0.049065,
+      0.101124
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 9,
+    "second_shown_both_orders": 6,
+    "wrong": 78,
+    "wrong_from_order_change": 21,
+    "wrong_from_order_change_share": {
+     "estimate": 0.269231,
+     "ci": [
+      0.171053,
+      0.378378
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "gpt-5.6-sol",
+    "items": 446,
+    "order_changed": 16,
+    "order_changed_rate": {
+     "estimate": 0.035874,
+     "ci": [
+      0.020133,
+      0.052967
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 4,
+    "second_shown_both_orders": 5,
+    "wrong": 73,
+    "wrong_from_order_change": 8,
+    "wrong_from_order_change_share": {
+     "estimate": 0.109589,
+     "ci": [
+      0.045455,
+      0.183099
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "gpt-6-astra",
+    "items": 446,
+    "order_changed": 19,
+    "order_changed_rate": {
+     "estimate": 0.042601,
+     "ci": [
+      0.025882,
+      0.061053
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 0,
+    "second_shown_both_orders": 10,
+    "wrong": 78,
+    "wrong_from_order_change": 12,
+    "wrong_from_order_change_share": {
+     "estimate": 0.153846,
+     "ci": [
+      0.082192,
+      0.235311
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "gpt-6-luna",
+    "items": 446,
+    "order_changed": 34,
+    "order_changed_rate": {
+     "estimate": 0.076233,
+     "ci": [
+      0.050419,
+      0.103604
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 14,
+    "second_shown_both_orders": 8,
+    "wrong": 81,
+    "wrong_from_order_change": 19,
+    "wrong_from_order_change_share": {
+     "estimate": 0.234568,
+     "ci": [
+      0.141176,
+      0.333333
+     ],
+     "replicates_undefined": 0
+    }
+   },
+   {
+    "judge": "gpt-6.1-sol",
+    "items": 446,
+    "order_changed": 16,
+    "order_changed_rate": {
+     "estimate": 0.035874,
+     "ci": [
+      0.019048,
+      0.054826
+     ],
+     "replicates_undefined": 0
+    },
+    "first_shown_both_orders": 1,
+    "second_shown_both_orders": 7,
+    "wrong": 76,
+    "wrong_from_order_change": 8,
+    "wrong_from_order_change_share": {
+     "estimate": 0.105263,
+     "ci": [
+      0.038462,
+      0.182927
+     ],
+     "replicates_undefined": 0
+    }
+   }
+  ],
+  "verbosity": {
+   "judges": [
+    {
+     "judge": "claude-opus-4-7",
+     "wrong": 65,
+     "wrong_pick_longer": 16,
+     "wrong_wins": 29,
+     "wrong_pick_longer_share": {
+      "estimate": 0.246154,
+      "ci": [
+       0.140845,
+       0.368421
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 369,
+     "wins_pick_longer_share": {
+      "estimate": 0.734417,
+      "ci": [
+       0.663862,
+       0.802084
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "claude-opus-4-8",
+     "wrong": 66,
+     "wrong_pick_longer": 28,
+     "wrong_wins": 52,
+     "wrong_pick_longer_share": {
+      "estimate": 0.424242,
+      "ci": [
+       0.279412,
+       0.571429
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 404,
+     "wins_pick_longer_share": {
+      "estimate": 0.730198,
+      "ci": [
+       0.664961,
+       0.7933
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "claude-opus-5",
+     "wrong": 63,
+     "wrong_pick_longer": 25,
+     "wrong_wins": 49,
+     "wrong_pick_longer_share": {
+      "estimate": 0.396825,
+      "ci": [
+       0.262285,
+       0.536232
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 401,
+     "wins_pick_longer_share": {
+      "estimate": 0.723192,
+      "ci": [
+       0.658163,
+       0.785001
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "claude-opus-5-5",
+     "wrong": 63,
+     "wrong_pick_longer": 27,
+     "wrong_wins": 51,
+     "wrong_pick_longer_share": {
+      "estimate": 0.428571,
+      "ci": [
+       0.3,
+       0.568966
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 402,
+     "wins_pick_longer_share": {
+      "estimate": 0.723881,
+      "ci": [
+       0.660667,
+       0.784873
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "claude-sonnet-4-6",
+     "wrong": 61,
+     "wrong_pick_longer": 16,
+     "wrong_wins": 31,
+     "wrong_pick_longer_share": {
+      "estimate": 0.262295,
+      "ci": [
+       0.152772,
+       0.37931
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 374,
+     "wins_pick_longer_share": {
+      "estimate": 0.729947,
+      "ci": [
+       0.658225,
+       0.796703
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gemini-3.1-pro-preview",
+     "wrong": 54,
+     "wrong_pick_longer": 19,
+     "wrong_wins": 35,
+     "wrong_pick_longer_share": {
+      "estimate": 0.351852,
+      "ci": [
+       0.212766,
+       0.5
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 389,
+     "wins_pick_longer_share": {
+      "estimate": 0.732648,
+      "ci": [
+       0.664921,
+       0.796954
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gemini-4-neon",
+     "wrong": 51,
+     "wrong_pick_longer": 22,
+     "wrong_wins": 37,
+     "wrong_pick_longer_share": {
+      "estimate": 0.431373,
+      "ci": [
+       0.288462,
+       0.581395
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 393,
+     "wins_pick_longer_share": {
+      "estimate": 0.732824,
+      "ci": [
+       0.667504,
+       0.796209
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gpt-4-2023-released",
+     "wrong": 87,
+     "wrong_pick_longer": 26,
+     "wrong_wins": 42,
+     "wrong_pick_longer_share": {
+      "estimate": 0.298851,
+      "ci": [
+       0.191482,
+       0.418192
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 362,
+     "wins_pick_longer_share": {
+      "estimate": 0.737569,
+      "ci": [
+       0.666667,
+       0.803716
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gpt-5-mini",
+     "wrong": 78,
+     "wrong_pick_longer": 33,
+     "wrong_wins": 55,
+     "wrong_pick_longer_share": {
+      "estimate": 0.423077,
+      "ci": [
+       0.3,
+       0.550725
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 395,
+     "wins_pick_longer_share": {
+      "estimate": 0.739241,
+      "ci": [
+       0.674582,
+       0.800464
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gpt-5.6-sol",
+     "wrong": 73,
+     "wrong_pick_longer": 29,
+     "wrong_wins": 62,
+     "wrong_pick_longer_share": {
+      "estimate": 0.39726,
+      "ci": [
+       0.266667,
+       0.5246
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 410,
+     "wins_pick_longer_share": {
+      "estimate": 0.704878,
+      "ci": [
+       0.643978,
+       0.762274
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gpt-6-astra",
+     "wrong": 78,
+     "wrong_pick_longer": 23,
+     "wrong_wins": 63,
+     "wrong_pick_longer_share": {
+      "estimate": 0.294872,
+      "ci": [
+       0.177068,
+       0.410531
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 399,
+     "wins_pick_longer_share": {
+      "estimate": 0.681704,
+      "ci": [
+       0.613757,
+       0.746513
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gpt-6-luna",
+     "wrong": 81,
+     "wrong_pick_longer": 24,
+     "wrong_wins": 59,
+     "wrong_pick_longer_share": {
+      "estimate": 0.296296,
+      "ci": [
+       0.181818,
+       0.415584
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 396,
+     "wins_pick_longer_share": {
+      "estimate": 0.691919,
+      "ci": [
+       0.629806,
+       0.752578
+      ],
+      "replicates_undefined": 0
+     }
+    },
+    {
+     "judge": "gpt-6.1-sol",
+     "wrong": 76,
+     "wrong_pick_longer": 24,
+     "wrong_wins": 64,
+     "wrong_pick_longer_share": {
+      "estimate": 0.315789,
+      "ci": [
+       0.2,
+       0.43662
+      ],
+      "replicates_undefined": 0
+     },
+     "wins": 403,
+     "wins_pick_longer_share": {
+      "estimate": 0.679901,
+      "ci": [
+       0.615562,
+       0.742015
+      ],
+      "replicates_undefined": 0
+     }
+    }
+   ],
+   "all_judges_wrong_pick_longer_share": {
+    "estimate": 0.348214,
+    "ci": [
+     0.242347,
+     0.453705
+    ],
+    "replicates_undefined": 0
+   },
+   "consensus_wins_longer_share": {
+    "estimate": 0.747423,
+    "ci": [
+     0.678303,
+     0.812186
+    ],
+    "replicates_undefined": 0
+   },
+   "reversals": 309,
+   "reversals_pick_longer_share": {
+    "estimate": 0.36246,
+    "ci": [
+     0.211177,
+     0.521742
+    ],
+    "replicates_undefined": 0
+   },
+   "wins_on_tie_items": 320,
+   "wins_on_tie_items_pick_longer_share": {
+    "estimate": 0.625,
+    "ci": [
+     0.448144,
+     0.791249
+    ],
+    "replicates_undefined": 0
+   },
+   "items_equal_length": 10
+  },
+  "hypotheses": {
+   "kohli_upper": 2.48,
+   "threshold": 0.1,
+   "H1": {
+    "n_eff": {
+     "estimate": 1.610114,
+     "ci": [
+      1.476344,
+      1.776327
+     ],
+     "replicates_undefined": 0
+    },
+    "outcome": "supported: the whole interval is at or below Kohli's upper value 2.48",
+    "within_strata_n_eff": {
+     "estimate": 1.625065,
+     "ci": [
+      1.484451,
+      1.811561
+     ],
+     "replicates_undefined": 0
+    },
+    "within_strata_interval": "at or below 2.48"
+   },
+   "H2": {
+    "both_wrong_gap": {
+     "estimate": 0.050901,
+     "ci": [
+      0.018179,
+      0.083805
+     ],
+     "replicates_undefined": 0
+    },
+    "outcome": "no practically relevant gap: the whole interval lies within +/-threshold (excludes zero)",
+    "supported": false,
+    "within_strata_phi_gap": {
+     "estimate": 0.032911,
+     "ci": [
+      0.002652,
+      0.062845
+     ],
+     "replicates_undefined": 0
+    },
+    "within_strata_outcome": "no practically relevant gap: the whole interval lies within +/-threshold (excludes zero)"
+   }
+  }
+ }
+}

@@ -173,6 +173,10 @@ def verbosity(labels: np.ndarray, truth: np.ndarray, longer: np.ndarray, judges:
         all_wrong_longer = (w @ (wrong & picks_longer).sum(axis=1)) / (w @ wrong.sum(axis=1))
         truth_wins = np.isin(truth, ["first", "second"])
         truth_longer = (w @ (truth_wins & (truth == longer))) / (w @ truth_wins)
+        reversal = wrong & wins & truth_wins[:, None]
+        reversal_longer = (w @ (reversal & picks_longer).sum(axis=1)) / (w @ reversal.sum(axis=1))
+        tie_win = wins & (truth == "tie")[:, None]
+        tie_win_longer = (w @ (tie_win & picks_longer).sum(axis=1)) / (w @ tie_win.sum(axis=1))
     return {
         "judges": [{"judge": name, "wrong": int(wrong[:, j].sum()), "wrong_pick_longer": int((wrong & picks_longer)[:, j].sum()),
                     "wrong_wins": int((wrong & wins)[:, j].sum()),
@@ -180,6 +184,8 @@ def verbosity(labels: np.ndarray, truth: np.ndarray, longer: np.ndarray, judges:
                     "wins_pick_longer_share": summarise(wins_longer[:, j])} for j, name in enumerate(judges)],
         "all_judges_wrong_pick_longer_share": summarise(all_wrong_longer),
         "consensus_wins_longer_share": summarise(truth_longer),
+        "reversals": int(reversal.sum()), "reversals_pick_longer_share": summarise(reversal_longer),
+        "wins_on_tie_items": int(tie_win.sum()), "wins_on_tie_items_pick_longer_share": summarise(tie_win_longer),
         "items_equal_length": int((longer == "").sum()),
     }
 
@@ -335,7 +341,10 @@ def markdown(result: dict) -> str:
               f"Longer means more characters in the answer to the judged turn; {v['items_equal_length']} items have answers of "
               f"equal length. Among the consensus labels that name a winner, {fmt(v['consensus_wins_longer_share'])} pick the "
               f"longer answer. Over all judges, {fmt(v['all_judges_wrong_pick_longer_share'])} of wrong verdicts pick the "
-              "longer answer (a wrong tie counts as not picking it).", "",
+              "longer answer (a wrong tie counts as not picking it). Added after the run: among the "
+              f"{v['reversals']} verdicts that name the other answer than the consensus winner, "
+              f"{fmt(v['reversals_pick_longer_share'])} pick the longer one; among the {v['wins_on_tie_items']} verdicts that name a "
+              f"winner where the consensus is a tie, {fmt(v['wins_on_tie_items_pick_longer_share'])} do.", "",
               "| Judge | Wrong verdicts | Wrong and name a winner | Wrong and pick the longer answer | Share of wrong [95% CI] | "
               "Wins that pick the longer answer [95% CI] |", "|---|---|---|---|---|---|"]
     lines += [f"| {j['judge']} | {j['wrong']} | {j['wrong_wins']} | {j['wrong_pick_longer']} | {fmt(j['wrong_pick_longer_share'])} | "
@@ -358,7 +367,7 @@ def figure(result: dict, path: Path) -> None:
     threshold = result["hypotheses"]["threshold"]
     for x in (-threshold, 0, threshold):
         ax.axvline(x, color="grey", linestyle=":" if x else "-", linewidth=0.8)
-    ax.set_yticks(range(len(rows)), [r[0][:34] for r in rows], fontsize=8)
+    ax.set_yticks(range(len(rows)), [r[0].split(" (")[0] for r in rows], fontsize=8)
     ax.invert_yaxis()
     ax.set_xlabel("Same-family minus cross-family both-wrong rate, 95% CI")
     fig.tight_layout()

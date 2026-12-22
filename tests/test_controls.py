@@ -86,6 +86,8 @@ def test_verbosity_shares():
     assert j["wrong_pick_longer_share"]["estimate"] == pytest.approx(2 / 3)
     assert j["wins_pick_longer_share"]["estimate"] == pytest.approx(2 / 3)
     assert out["consensus_wins_longer_share"]["estimate"] == pytest.approx(1 / 3)
+    assert out["reversals"] == 1 and out["reversals_pick_longer_share"]["estimate"] == pytest.approx(1)
+    assert out["wins_on_tie_items"] == 1 and out["wins_on_tie_items_pick_longer_share"]["estimate"] == pytest.approx(1)
 
 
 def test_answer_length_uses_the_judged_turn():

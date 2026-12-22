@@ -35,6 +35,11 @@ jobs:
           verdict-aggregation mtbench export --panel $S/judges --sample $S/sample.jsonl --out $S/input --with-gpt4
           verdict-aggregation mtbench shared-errors --votes $S/input/votes.csv --truth $S/input/truth.csv --judgments $S/judges --out $S/results
           git diff --exit-code $S/input $S/results/results.json $S/results/results.md
+      - name: Regenerate the open-ended shared-errors full run from its committed judgments, and fail if it changed
+        run: |
+          S=studies/open_ended_shared_errors/full
+          sh $S/regenerate.sh
+          git diff --exit-code $S/input $S/results/results.json $S/results/results.md $S/new_items/input $S/new_items/results/results.json $S/new_items/results/results.md
       - name: Run the two prototypes
         run: |
           verdict-aggregation psychometrics
