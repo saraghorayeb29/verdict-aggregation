@@ -19,10 +19,10 @@ KEY = ["question_id", "first", "second", "turn"]
 LABELS = ["first", "second", "tie"]
 
 
-def fetch(data_dir: Path) -> None:
+def fetch(data_dir: Path, files: dict[str, tuple[str, str]] = FILES) -> None:
     """Download each input once and stop if its SHA-256 differs from the pin."""
     data_dir.mkdir(parents=True, exist_ok=True)
-    for name, (url, sha256) in FILES.items():
+    for name, (url, sha256) in files.items():
         path = data_dir / name
         if not path.exists():
             path.write_bytes(urllib.request.urlopen(url, timeout=120).read())

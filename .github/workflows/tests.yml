@@ -40,6 +40,11 @@ jobs:
           S=studies/open_ended_shared_errors/full
           sh $S/regenerate.sh
           git diff --exit-code $S/input $S/results/results.json $S/results/results.md $S/new_items/input $S/new_items/results/results.json $S/new_items/results/results.md
+      - name: Redraw the HelpSteer3 sample from the pinned public data, and fail if it changed
+        run: |
+          S=studies/helpsteer3_shared_errors
+          verdict-aggregation mtbench helpsteer3-sample --out $S/sample.jsonl
+          git diff --exit-code $S/sample.jsonl
       - name: Run the two prototypes
         run: |
           verdict-aggregation psychometrics

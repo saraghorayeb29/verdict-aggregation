@@ -55,6 +55,26 @@ def cmd_shared_errors(args: argparse.Namespace) -> None:
     print(text)
 
 
+def cmd_helpsteer3_sample(args: argparse.Namespace) -> None:
+    """Draw the HelpSteer3 sample: ids, labels and scores go to OUT, the version with the text stays in the data folder."""
+    from verdict_aggregation.mtbench import helpsteer3
+
+    data.fetch(args.hs3_data, helpsteer3.FILES)
+    items = helpsteer3.load_items(args.hs3_data / "validation.jsonl.gz")
+    picked = helpsteer3.draw(items, args.per_tier, args.seed)
+    helpsteer3.write_jsonl(picked, args.hs3_data / "sample_with_text.jsonl")
+    helpsteer3.write_jsonl([helpsteer3.without_text(i) for i in picked], args.out)
+    for name, rows in (("available", items), ("sampled", picked)):
+        print(name, pd.crosstab([r["tier"] for r in rows], [r["category"] for r in rows], rownames=["tier"], colnames=["domain"]), sep="\n")
+
+
+def cmd_helpsteer3_report(args: argparse.Namespace) -> None:
+    from verdict_aggregation.mtbench import helpsteer3
+
+    result = helpsteer3.analyse(args.votes, args.truth, data.read_jsonl(args.sample), args.replicates, args.seed)
+    print(helpsteer3.write(result, args.out))
+
+
 def cmd_judge(args: argparse.Namespace) -> None:
     prompts = {p["name"]: p for p in data.read_jsonl(args.data / "judge_prompts.jsonl")}
     references = {r["question_id"]: r["choices"][0]["turns"] for r in data.read_jsonl(args.data / "reference_answer.jsonl")}
@@ -178,6 +198,20 @@ def main(argv: list[str] | None = None) -> None:
                         help="the sample file; adds the difficulty, answer-order and answer-length checks and H1/H2 (PLAN_FULL.md)")
     shared.add_argument("--draws", type=int, default=2000, help="with --sample: curveball draws for the item-conditioned test")
     shared.set_defaults(run_command=cmd_shared_errors)
+    hs3_sample = commands.add_parser("helpsteer3-sample", help="download HelpSteer3 and draw clear and close pairs")
+    hs3_sample.add_argument("--hs3-data", type=Path, default=Path("data/helpsteer3"))
+    hs3_sample.add_argument("--per-tier", type=int, default=200)
+    hs3_sample.add_argument("--seed", type=int, default=20261223)
+    hs3_sample.add_argument("--out", type=Path, required=True, help="sample file without the dataset text")
+    hs3_sample.set_defaults(run_command=cmd_helpsteer3_sample)
+    hs3_report = commands.add_parser("helpsteer3-report", help="shared mistakes on clear and close HelpSteer3 pairs from votes.csv")
+    hs3_report.add_argument("--votes", type=Path, required=True)
+    hs3_report.add_argument("--truth", type=Path, required=True)
+    hs3_report.add_argument("--sample", type=Path, required=True)
+    hs3_report.add_argument("--out", type=Path, required=True)
+    hs3_report.add_argument("--replicates", type=int, default=10000)
+    hs3_report.add_argument("--seed", type=int, default=20261223)
+    hs3_report.set_defaults(run_command=cmd_helpsteer3_report)
     judging = commands.add_parser("judge", help="run the judge on the sample; rerun to resume")
     judging.add_argument("--model", required=True)
     judging.add_argument("--reasoning", default="low")

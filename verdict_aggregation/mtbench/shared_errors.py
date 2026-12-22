@@ -96,7 +96,10 @@ def decide(ci: list[float], threshold: float) -> dict:
 
 def analyse(votes_path: Path, truth_path: Path, replicates: int = 10000, seed: int = 20261222,
             threshold: float = 0.10) -> dict:
-    full = panel.read_csvs(votes_path, truth_path)
+    return analyse_verdicts(panel.read_csvs(votes_path, truth_path), replicates, seed, threshold)
+
+
+def analyse_verdicts(full: panel.Verdicts, replicates: int = 10000, seed: int = 20261222, threshold: float = 0.10) -> dict:
     coverage = {j: int((full.votes[:, k] >= 0).sum()) for k, j in enumerate(full.judges)}
     data, dropped = panel.complete_items(full)
     n_items, n_judges = len(data.items), len(data.judges)

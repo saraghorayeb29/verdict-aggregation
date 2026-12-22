@@ -22,9 +22,12 @@ def build_prompt(item: dict, order: str, prompts: dict, references: dict) -> str
     reference = references.get(item["question_id"], ["", ""])
     fields = {
         "question": a[0]["content"], "answer_a": a[1]["content"], "answer_b": b[1]["content"], "ref_answer_1": reference[0],
-        "question_1": a[0]["content"], "answer_a_1": a[1]["content"], "answer_b_1": b[1]["content"],
-        "question_2": a[2]["content"], "answer_a_2": a[3]["content"], "answer_b_2": b[3]["content"], "ref_answer_2": reference[1],
     }
+    if item["turn"] == 2:
+        fields |= {
+            "question_1": a[0]["content"], "answer_a_1": a[1]["content"], "answer_b_1": b[1]["content"],
+            "question_2": a[2]["content"], "answer_a_2": a[3]["content"], "answer_b_2": b[3]["content"], "ref_answer_2": reference[1],
+        }
     return prompts[name]["system_prompt"] + "\n\n" + prompts[name]["prompt_template"].format(**fields)
 
 
