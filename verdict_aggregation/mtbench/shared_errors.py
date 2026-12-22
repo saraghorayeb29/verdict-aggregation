@@ -286,6 +286,11 @@ def write(result: dict, out: Path) -> str:
     out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(rounded(result), indent=1) + "\n")
     text = markdown(result)
+    if result.get("controls"):
+        from verdict_aggregation.mtbench import controls
+
+        text += "\n" + controls.markdown(result["controls"])
+        controls.figure(result["controls"], out / "strata.png")
     (out / "results.md").write_text(text)
     figure(result, out / "pairs.png")
     return text

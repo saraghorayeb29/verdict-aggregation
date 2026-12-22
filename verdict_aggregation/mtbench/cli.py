@@ -28,7 +28,8 @@ def cmd_sample(args: argparse.Namespace) -> None:
     if args.consensus:
         items = data.consensus_items(human, questions, args.consensus)
         share = data.equal_allocation(items["category"].value_counts().to_dict(), args.total)
-        picked = pd.concat(group.sample(n=share[name], random_state=args.seed) for name, group in items.groupby("category"))
+        picked = items if args.all else pd.concat(
+            group.sample(n=share[name], random_state=args.seed) for name, group in items.groupby("category"))
         source = f"where at least {args.consensus} experts voted and all agree"
     else:
         items = data.reference_items(human, questions)
@@ -45,6 +46,11 @@ def cmd_shared_errors(args: argparse.Namespace) -> None:
     result = shared_errors.analyse(args.votes, args.truth, args.replicates, args.seed, args.threshold)
     if args.judgments:
         result["calls"] = shared_errors.calls_summary(args.judgments)
+    if args.sample:
+        from verdict_aggregation.mtbench import controls
+
+        result["controls"] = controls.analyse(result, args.votes, args.truth, args.sample, args.judgments,
+                                              args.replicates, args.seed, args.threshold, args.draws)
     text = shared_errors.write(result, args.out)
     print(text)
 
@@ -64,6 +70,8 @@ def cmd_judge(args: argparse.Namespace) -> None:
 def cmd_export(args: argparse.Namespace) -> None:
     """Write votes.csv and truth.csv for select-panel: one judge per run folder under PANEL, verdicts combined over both orders."""
     sample = pd.DataFrame(data.read_jsonl(args.sample))
+    if args.exclude:
+        sample = sample[~sample["item_id"].isin({r["item_id"] for r in data.read_jsonl(args.exclude)})]
     args.out.mkdir(parents=True, exist_ok=True)
     truth = sample[["item_id", "human", "question_id"]].rename(columns={"item_id": "item", "human": "label", "question_id": "group"})
     truth.to_csv(args.out / "truth.csv", index=False)
@@ -155,6 +163,7 @@ def main(argv: list[str] | None = None) -> None:
     sample.add_argument("--consensus", type=int, default=None, metavar="K",
                         help="only items where at least K experts voted and all gave the same label; stratify by category")
     sample.add_argument("--total", type=int, default=50, help="with --consensus: items in the sample, split equally by category")
+    sample.add_argument("--all", action="store_true", help="with --consensus: every consensus item instead of --total")
     sample.set_defaults(run_command=cmd_sample)
     shared = commands.add_parser("shared-errors", help="accuracy, shared mistakes and effective number of judges from votes.csv")
     shared.add_argument("--votes", type=Path, required=True)
@@ -165,6 +174,9 @@ def main(argv: list[str] | None = None) -> None:
     shared.add_argument("--seed", type=int, default=20261222)
     shared.add_argument("--threshold", type=float, default=0.10,
                         help="practically relevant same-minus-cross-family gap in the both-wrong rate (decision rule)")
+    shared.add_argument("--sample", type=Path, default=None,
+                        help="the sample file; adds the difficulty, answer-order and answer-length checks and H1/H2 (PLAN_FULL.md)")
+    shared.add_argument("--draws", type=int, default=2000, help="with --sample: curveball draws for the item-conditioned test")
     shared.set_defaults(run_command=cmd_shared_errors)
     judging = commands.add_parser("judge", help="run the judge on the sample; rerun to resume")
     judging.add_argument("--model", required=True)
@@ -180,6 +192,7 @@ def main(argv: list[str] | None = None) -> None:
     export.add_argument("--panel", type=Path, required=True, help="folder with one run folder per judge")
     export.add_argument("--sample", type=Path, required=True, help="the sample all judges were run on")
     export.add_argument("--out", type=Path, required=True)
+    export.add_argument("--exclude", type=Path, default=None, help="leave out the items of this sample file")
     export.add_argument("--with-gpt4", action="store_true", help="add the GPT-4 verdicts that Zheng et al. released as one more judge")
     export.set_defaults(run_command=cmd_export)
     reporting = commands.add_parser("report", help="write report.md and report.json")
