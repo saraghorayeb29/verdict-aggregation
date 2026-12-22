@@ -26,7 +26,7 @@ A small worked example uses the two judges whose verdicts are already in this re
 
 The three are tied: 121 items cannot separate them. The two judges also share many of their mistakes. On 40% of the items where at least one of them is wrong, both are, and when both are wrong they give the same wrong label 68% of the time. With two judges, majority vote only matters when they disagree, and then it falls back on a coin flip between their two labels, so adding GPT-4 to `gpt-6.1-sol` lowers accuracy slightly. Files: [`results/panel-example/`](results/panel-example/).
 
-A larger run with twelve current judges from three model families is the next step for this tool.
+Published work shows why this check matters. Verga et al. (2024) found that a panel of three smaller models from different families agreed with humans better than GPT-4 alone. Kohli (2026) found that nine frontier judges from seven families gave only about two independent votes' worth of information, because they get the same items wrong. Which way it goes depends on the judges and the task, so `select-panel` measures it on your own labelled items.
 
 ## Calibrating one judge on MT-bench
 
@@ -85,7 +85,7 @@ Dawid-Skene needs fewer votes than majority vote once there are at least two vot
 
 Two simulations sit alongside the measurements. They are models with stated assumptions, not measurements of real judges.
 
-The first gives judge panels a set share of common errors. With equal judges that are each right 70% of the time and share half their errors, 15 judges are worth about 2.4 independent ones, and judges beyond the fifth add almost nothing. Kim et al. (ICML 2025) measured the underlying effect on more than 350 real LLMs: when two models are both wrong, they pick the same wrong answer far more often than chance would. `select-panel` exists to measure it for the judges and task at hand.
+The first gives judge panels a set share of common errors. With equal judges that are each right 70% of the time and share half their errors, 15 judges are worth about 2.4 independent ones, and judges beyond the fifth add almost nothing. Real judges behave much the same way. Kohli (2026) measured 2.0 to 2.4 effective votes for a panel of nine frontier LLMs, and Kim et al. (ICML 2025) found that when two models are both wrong, they pick the same wrong answer far more often than chance would.
 
 ![Simulated majority-vote accuracy against panel size, by share of shared errors](figures/shared_errors.png)
 
@@ -136,13 +136,15 @@ None of these commands calls a model. To judge with a new model:
 - The MT-bench calibration covers 121 items and six of eight categories, with one judge at one reasoning setting. The judge prompt is sent as a user message because the Hermes session has its own system prompt.
 - The MT-bench human reference is noisy, and on many judged items it is a single person's vote.
 - The crowd datasets are human votes on classification tasks, not LLM verdicts.
-- The panel example has two judges and cannot show the value of mixing model families. That needs the larger run.
+- The panel example has two judges, so it shows how the tool works, not which model families mix best.
 - Dawid-Skene learns each voter's reliability from the votes alone. It cannot correct mistakes that all voters share.
 
 ## Sources
 
 - Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023, [arXiv:2306.05685](https://arxiv.org/abs/2306.05685). Human votes and GPT-4 verdicts from `lmsys/mt_bench_human_judgments` (CC BY 4.0); judge prompts, questions and reference answers from [FastChat](https://github.com/lm-sys/FastChat) at commit `587d5cf` (Apache-2.0).
 - Zheng et al., "Truth Inference in Crowdsourcing: Is the Problem Solved?", VLDB 2017. Crowd datasets and reference code from the authors' page.
+- Verga et al., "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models", 2024, [arXiv:2404.18796](https://arxiv.org/abs/2404.18796).
+- Kohli, "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels", 2026, [arXiv:2605.29800](https://arxiv.org/abs/2605.29800).
 - Dawid and Skene (1979); Whitehill et al., GLAD (2009); Kim et al., "Correlated Errors in Large Language Models", ICML 2025.
 
 Downloaded data stays out of Git. `runs/gpt-6.1-sol/sample.jsonl` and `results/panel-example/input/` contain MT-bench conversations and labels under CC BY 4.0.
