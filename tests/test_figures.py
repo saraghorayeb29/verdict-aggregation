@@ -6,7 +6,7 @@ import pytest
 
 from verdict_aggregation import cli, data, figures, simulation
 
-FIGURE_NAMES = ["reproduction.png", "s_adult.png", "votes_per_item.png", "shared_errors.png", "effective_judges.png", "noise_budget.png"]
+FIGURE_NAMES = ["reproduction.png", "s_adult.png", "votes_per_item.png", "shared_errors.png", "effective_judges.png", "noise_budget.png", "panel_worth.png"]
 
 
 def write_small_datasets(data_dir, n_items=40, n_workers=6, seed=0):

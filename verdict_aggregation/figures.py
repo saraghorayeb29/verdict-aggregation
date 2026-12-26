@@ -1,4 +1,5 @@
 """Figures for the README. Each function recomputes its data with the existing experiment code and writes one PNG."""
+import json
 from pathlib import Path
 
 import matplotlib
@@ -168,6 +169,26 @@ def noise_budget(scenarios: list[dict], out: Path) -> Path:
     return save(figure, out, "noise_budget.png")
 
 
+def panel_worth(out: Path, studies: Path = Path(__file__).parents[1] / "studies") -> Path:
+    """Judges asked against the independent judges they are worth, from the saved results of the two studies."""
+    mtbench = json.loads((studies / "open_ended_shared_errors/full/results/results.json").read_text())
+    helpsteer = json.loads((studies / "helpsteer3_shared_errors/results/results.json").read_text())["sets"]["both"]["all"]
+    figure, axes = plt.subplots(figsize=(WIDTH, 2.5))
+    for row, (name, result) in enumerate((("MT-bench", mtbench), ("HelpSteer3", helpsteer))):
+        asked, worth = result["effective_judges"]["n_judges"], result["effective_judges"]["kish_group_bootstrap"]["estimate"]
+        for offset, value, colour, label in ((-0.19, asked, GREY, f"{asked} judges asked"), (0.19, worth, BLUE, f"worth {worth:.1f} independent judges")):
+            axes.barh(row + offset, value, 0.34, color=colour)
+            axes.annotate(label, (value + 0.2, row + offset), va="center", color=INK)
+    axes.set_yticks([0, 1], ["MT-bench", "HelpSteer3"])
+    axes.invert_yaxis()
+    axes.set_xlim(0, 16)
+    axes.xaxis.set_visible(False)
+    axes.spines["bottom"].set_visible(False)
+    axes.grid(False)
+    axes.set_title("A dozen AI judges gave fewer than two independent opinions")
+    return save(figure, out, "panel_worth.png")
+
+
 def write_all(data_dir: Path, out: Path, n_items: int = 1000, repetitions: int = 30) -> list[Path]:
     """Recompute every figure. `n_items` and `repetitions` size the panel simulation and the vote subsampling."""
     apply_style()
@@ -176,4 +197,4 @@ def write_all(data_dir: Path, out: Path, n_items: int = 1000, repetitions: int =
     redundancy = [row for name, levels in REDUNDANCY.items() for row in experiments.redundancy_rows(datasets[name], levels, repetitions)]
     panels = simulation.shared_error_rows(SHARES, PANEL_SIZES, n_items, repetitions)
     return [reproduction(table, out), s_adult(table, out), votes_per_item(redundancy, out), shared_errors(panels, out),
-            effective_judges(panels, out), noise_budget(variance.scenario_rows(), out)]
+            effective_judges(panels, out), noise_budget(variance.scenario_rows(), out), panel_worth(out)]
