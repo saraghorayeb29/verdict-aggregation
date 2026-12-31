@@ -26,6 +26,8 @@ I ran the same test on two sets of answer pairs. Each judge read two free-text a
 | Both wrong when either is wrong, same family | 0.52 [0.46, 0.58] | 0.60 [0.55, 0.65] |
 | Both wrong when either is wrong, different families | 0.47 [0.40, 0.54] | 0.52 [0.47, 0.58] |
 
+![How many independent judges each panel is worth](../figures/panel_worth.png)
+
 Brackets are 95% intervals. In both studies a dozen judges carried about as much information as one or two independent ones, and the majority vote did no better than the best single judge. Judges from different families shared slightly fewer mistakes, but still about half of them.
 
 **MT-bench.** The judges were five GPT, five Claude and two Gemini models, plus the GPT-4 verdicts released in 2023. These pairs were easy: all 13 judges were right on 276 of the 446. The answers come from 2023 chatbots and may be in the judges' training data. Plan: [`PLAN_FULL.md`](../studies/open_ended_shared_errors/PLAN_FULL.md). Results: [`RESULTS_FULL.md`](../studies/open_ended_shared_errors/RESULTS_FULL.md). A [50-item pilot](../studies/open_ended_shared_errors/RESULTS.md) came first.

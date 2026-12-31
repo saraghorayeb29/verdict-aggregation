@@ -1,18 +1,18 @@
 # Verdict aggregation
 
-Teams often ask several AI judges to grade the same answer, hoping that one judge's mistakes get outvoted. That only works if the judges make different mistakes. I measured how often they do.
+Teams often ask several AI judges to grade the same answer, expecting the majority to correct the mistakes of any single judge. This only works if the judges make different mistakes. I wanted to know how often they do.
 
-![13 judges on MT-bench were worth 1.6 independent judges, and 12 judges on HelpSteer3 were also worth 1.6](figures/panel_worth.png)
+## Approach
 
-## What I found
+I gave GPT, Claude and Gemini models pairs of answers where human raters had already agreed on the better one. For each pair of judges, I measured how often both were wrong on the same question. This shows how much independent information each extra judge adds to the panel.
 
-I gave 12 GPT, Claude and Gemini models, plus the GPT-4 verdicts released in 2023, pairs of answers where human raters had already agreed on the better one.
+## What I learned
 
-- A dozen judges carried about as much information as one or two independent ones.
-- When one of two judges was wrong, both were wrong about half the time, even when they came from different companies.
-- The majority vote was no more accurate than the best single judge.
+The judges shared many of their mistakes, even when they came from different companies. Adding more of them brought little new information, and the majority vote was no more accurate than the best single judge. A panel should therefore be chosen for how differently its judges fail, and not only for its size.
 
-Some of the "mistakes" may be the human label being wrong, mainly on pairs where the raters only slightly preferred one answer. The clear pairs showed the same pattern. The [full study](docs/STUDY.md) has the numbers and the limits.
+Some of these shared mistakes may be errors in the human labels. The pattern remained on the pairs where the human preference was clear.
+
+The [full study](docs/STUDY.md) covers the method, results and limitations.
 
 ## Check your own judges
 
