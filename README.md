@@ -10,8 +10,8 @@ Requires Python 3.12+. The example below runs on committed sample votes with no 
 
 ```bash
 pip install -e .
-verdict-aggregation select-panel results/panel-example/input/votes.csv \
-    results/panel-example/input/truth.csv --max-size 2 --out my-panel
+verdict-aggregation select-panel studies/helpsteer3_shared_errors/input/votes.csv \
+    studies/helpsteer3_shared_errors/input/truth.csv --max-size 3 --out my-panel
 ```
 
 `select-panel` ranks panels up to `--max-size`, computes pairwise shared-error rates, and identifies the cheapest panel that is statistically tied with the highest-scoring panel.

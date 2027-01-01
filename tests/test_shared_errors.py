@@ -69,6 +69,15 @@ def test_kish_reproduces_the_published_mnli_figure():
     assert shared_errors.kish(1.0, 9) == 1
 
 
+def test_family_maps_closed_and_open_weights_judges():
+    assert shared_errors.family("claude-opus-4-7") == "Anthropic"
+    assert shared_errors.family("llama-3.3-70b") == "Meta"
+    assert shared_errors.family("deepseek-r1") == "DeepSeek"
+    assert shared_errors.family("qwen-2.5-72b") == "Alibaba"
+    with pytest.raises(ValueError):
+        shared_errors.family("unknown-model")
+
+
 def test_eigenvalue_neff_runs_from_n_to_one():
     assert shared_errors.eigenvalue_neff(np.eye(4)) == pytest.approx(4)
     assert shared_errors.eigenvalue_neff(np.ones((4, 4))) == pytest.approx(1)

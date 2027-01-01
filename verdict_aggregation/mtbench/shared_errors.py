@@ -13,7 +13,16 @@ import numpy as np
 
 from verdict_aggregation import panel
 
-FAMILIES = (("gpt-", "OpenAI"), ("claude-", "Anthropic"), ("gemini-", "Google"))
+FAMILIES = (
+    ("gpt-", "OpenAI"),
+    ("claude-", "Anthropic"),
+    ("gemini-", "Google"),
+    ("llama-", "Meta"),
+    ("deepseek-", "DeepSeek"),
+    ("qwen-", "Alibaba"),
+    ("mistral-", "Mistral"),
+    ("command-", "Cohere"),
+)
 
 
 def family(judge: str) -> str:
